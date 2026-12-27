@@ -116,6 +116,20 @@ window.TEST_INDEX = [
     duration: 180
   },
   {
+    id: "tnpsc-ae-pyq-2024-1",
+    exam: "TNPSC AE",
+    category: "pyq",
+    subject: "Previous Year Paper",
+    year: 2024,
+    paper: "Paper I",
+    number: 4,
+    title: "TNPSC AE 2024 (Paper I) – Previous Year Technical Paper",
+    description: "The real TNPSC AE (Electrical) 2024 technical paper (Paper I), conducted as a mock test with a clear worked solution for every question. 200 questions · 300 marks · 3 hours · no negative marking. Keep calm, read each question carefully, understand it and answer. All the best!",
+    questions: 200,
+    marks: 300,
+    duration: 180
+  },
+  {
     id: "tnpsc-ae-combined-01",
     exam: "TNPSC AE",
     category: "combined",

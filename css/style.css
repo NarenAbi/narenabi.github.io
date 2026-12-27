@@ -2424,6 +2424,7 @@ body.lang-ta .explanation.ta { margin-top: 0; }
 .pyq-year { position: relative; z-index: 1; font: 900 3.1rem/1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .06em; color: #eafff8 !important;
   text-shadow: 0 0 6px #5fffd5, 0 0 18px #19d3b7, 0 0 36px rgba(25, 211, 183, .7); animation: pyqFlicker 6s infinite; }
 @keyframes pyqFlicker { 0%, 92%, 100% { opacity: 1; } 93% { opacity: .65; } 94% { opacity: 1; } 96% { opacity: .8; } }
+.pyq-paper { display: block; margin-top: 6px; font: 800 .78rem/1 system-ui, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #9ffbe4; text-shadow: 0 0 8px rgba(25, 211, 183, .8); }
 .pyq-read { position: absolute; z-index: 1; right: 10px; bottom: 7px; font: 800 .7rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .12em; color: #ffd24d !important; text-shadow: 0 0 8px rgba(255, 210, 77, .8); }
 .pyq-sub { padding: 0 12px; text-align: center; font-size: .82rem; color: #c9c2ff; } .pyq-sub b { color: #7cf5c8 !important; }
 .pyq .fm-stats { padding: 0 14px; }

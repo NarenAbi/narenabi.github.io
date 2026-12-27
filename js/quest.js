@@ -98,7 +98,7 @@ window.Quest = (function () {
         stars: levels.reduce((x, l) => x + l.stars, 0), maxStars: levels.length * 3,
         next: levels.find((l) => !l.best || l.best.pct < PASS) || null };
     });
-    const pyqs = all.filter((t) => t.category === "pyq").sort((a, b) => (a.year || 0) - (b.year || 0)).map(level);
+    const pyqs = all.filter((t) => t.category === "pyq").sort((a, b) => (a.year || 0) - (b.year || 0) || (a.number || 0) - (b.number || 0)).map(level);
     const combos = all.filter((t) => t.category === "combined").sort((a, b) => (a.number || 0) - (b.number || 0)).map(level);
     const cleared = stations.filter((s) => s.cleared).length;
     const stg = STAGES.map((k) => [Math.min(k[0], subjects.length), k[1], k[2]]);

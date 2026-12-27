@@ -180,7 +180,7 @@
       return `
         <article class="card test-card tilt reveal in" style="--d:${i * 80}ms">
           <div class="tc-top">
-            <span class="exam-tag ${gate ? "gate" : "tnpsc"}">${esc(t.category === "full" ? "Full mock" : t.category === "pyq" ? `Previous year paper · ${t.year}` : t.category === "combined" ? "Combined test" : t.category === "chapter" ? `Chapter test · ${t.subject}` : (t.subject || t.exam))}</span>
+            <span class="exam-tag ${gate ? "gate" : "tnpsc"}">${esc(t.category === "full" ? "Full mock" : t.category === "pyq" ? `Previous year paper · ${t.year}${t.paper ? " · " + esc(t.paper) : ""}` : t.category === "combined" ? "Combined test" : t.category === "chapter" ? `Chapter test · ${t.subject}` : (t.subject || t.exam))}</span>
             ${badge}
           </div>
           <h3>${esc(t.title)}</h3>
@@ -289,9 +289,9 @@
     const pyqEl = document.getElementById("quest-pyq");
     if (pyqEl) {
       const have = (G.pyqs || []), years = have.map((l) => l.t.year);
-      // No TNPSC AE exam was held in 2020 or 2021.
+      // No TNPSC AE exam was held in 2020, 2021 or 2023.
       const upto = Math.max(2025, ...years), from = Math.min(2018, ...years);
-      const soon = []; for (let y = from; y <= upto; y++) if (!years.includes(y) && y !== 2020 && y !== 2021) soon.push(y);
+      const soon = []; for (let y = from; y <= upto; y++) if (!years.includes(y) && ![2020, 2021, 2023].includes(y)) soon.push(y);
       const wave = (k) => { let d = "M0 30"; for (let x = 0; x <= 200; x += 4) d += ` L${x} ${(30 - Math.sin((x / 200) * Math.PI * (4 + k % 3)) * 16 * (k % 2 ? 0.8 : 1)).toFixed(1)}`; return d; };
       pyqEl.innerHTML = have.map((l, i) => {
         const stamp = l.inProgress ? ["live", "In progress"] : l.best ? [l.best.pct >= Quest.PASS ? "pass" : "try", `Best ${l.best.pct}%`] : ["ready", "Real paper"];
@@ -301,13 +301,13 @@
           <span class="pyq-top"><small>TNPSC AE · Technical</small><span class="tk-stamp ${stamp[0]}">${stamp[1]}</span></span>
           <span class="pyq-scope" aria-hidden="true">
             <svg class="pyq-trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="${wave(i)}"/></svg>
-            <span class="pyq-year">${l.t.year}</span>
+            <span class="pyq-year">${l.t.year}${l.t.paper ? `<small class="pyq-paper">${esc(l.t.paper)}</small>` : ""}</span>
             <span class="pyq-read">${l.best ? `${l.best.pct}%` : "READY"}</span>
           </span>
           <span class="pyq-sub">${l.best ? `Your best: <b>${l.best.pct}%</b>` : "The real exam paper · worked solutions"}</span>
           <span class="fm-stats"><span><b>${l.t.questions}</b>questions</span><span><b>${l.t.marks}</b>marks</span><span><b>${l.t.duration / 60} h</b>time</span></span>
           ${Quest.starRow(l.stars)}
-          <span class="pyq-go">${l.inProgress ? "Continue the paper" : l.best ? "Write it again" : `Write the ${l.t.year} paper`} →</span>
+          <span class="pyq-go">${l.inProgress ? "Continue the paper" : l.best ? "Write it again" : (l.t.paper ? `Write the ${l.t.year} ${esc(l.t.paper)}` : `Write the ${l.t.year} paper`)} →</span>
         </a>`;
       }).join("") + (soon.length ? `
         <div class="pyq-soon"><small>More papers on the way</small>
