@@ -289,8 +289,9 @@
     const pyqEl = document.getElementById("quest-pyq");
     if (pyqEl) {
       const have = (G.pyqs || []), years = have.map((l) => l.t.year);
+      // No TNPSC AE exam was held in 2020 or 2021.
       const upto = Math.max(2025, ...years), from = Math.min(2018, ...years);
-      const soon = []; for (let y = from; y <= upto; y++) if (!years.includes(y)) soon.push(y);
+      const soon = []; for (let y = from; y <= upto; y++) if (!years.includes(y) && y !== 2020 && y !== 2021) soon.push(y);
       const wave = (k) => { let d = "M0 30"; for (let x = 0; x <= 200; x += 4) d += ` L${x} ${(30 - Math.sin((x / 200) * Math.PI * (4 + k % 3)) * 16 * (k % 2 ? 0.8 : 1)).toFixed(1)}`; return d; };
       pyqEl.innerHTML = have.map((l, i) => {
         const stamp = l.inProgress ? ["live", "In progress"] : l.best ? [l.best.pct >= Quest.PASS ? "pass" : "try", `Best ${l.best.pct}%`] : ["ready", "Real paper"];
