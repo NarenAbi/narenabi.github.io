@@ -12,8 +12,8 @@
   const qCount = tests.reduce((t, x) => t + x.questions, 0);
   const notesList = (window.NOTES_INDEX || []).filter((n) => n.status === "ready" && n.book && n.group !== "gs");
   const chapTests = tests.filter((t) => t.category === "chapter");
-  const subjTests = tests.filter((t) => t.category !== "full" && t.category !== "combined" && t.category !== "chapter"), fullTests = tests.filter((t) => t.category === "full"),
-    comboTests = tests.filter((t) => t.category === "combined");
+  const subjTests = tests.filter((t) => t.category !== "full" && t.category !== "combined" && t.category !== "chapter" && t.category !== "pyq"), fullTests = tests.filter((t) => t.category === "full"),
+    comboTests = tests.filter((t) => t.category === "combined"), pyqTests = tests.filter((t) => t.category === "pyq");
   document.getElementById("hero-stats").innerHTML = [
     [tests.length, "Practice tests"], [qCount, "Questions"], [notesList.length, "Notebooks"], ["₹0", "Forever"]
   ].map(([n, l]) => `<li><b data-count="${typeof n === "number" ? n : ""}">${n}</b><span>${l}</span></li>`).join("");
@@ -86,6 +86,7 @@
     ["📝", "t", "Subject-wise tests", `${subjTests.length} tests`, "Complete one full subject in a single test and strengthen your weak areas before the big exam.", "#subject-tests", "Start a subject test"],
     ["🔗", "p", "Combined subject tests", `${comboTests.length} tests`, "Related subjects together in one paper. Learn to switch quickly between topics, just like the real exam.", "#combined-tests", "Try a combined test"],
     ["🏆", "y", "Full mock tests", `${fullTests.length} full papers`, "200 questions · 300 marks · 3 hours. Feel the real exam, beat the clock and check your overall preparation.", "#full-mocks", "Take a full mock"],
+    ["📜", "p", "Previous year papers", `${pyqTests.length} real paper${pyqTests.length === 1 ? "" : "s"}`, "The actual TNPSC AE technical papers, conducted as mock tests with a worked solution for every question. See exactly how the exam asks.", "#previous-papers", "Write a real paper"],
     ["📚", "b", "Revision notebooks", `${notesList.length} notebooks`, "Handwritten-style short notes with every formula, graph and exam tip, for every subject. Read on any device.", "notes.html", "Open the notes"],
     ["💡", "r", "Solutions & analysis", "Every question", "Instant score, accuracy and subject-wise analysis, with a clear step-by-step solution for every question.", "#how", "See how it works"],
     ["🌅", "t", "General Studies daily tests", "40 days", "30 questions a day in the TNPSC exam pattern — aptitude, reasoning and one GS topic — then 4 full mock tests of 100 questions, all with friendly solutions that teach.", "gs.html", "Start today's GS test"]
@@ -161,7 +162,9 @@
     if (comboList) { comboList.innerHTML = cards(shown.filter((t) => t.category === "combined")) || `<p class="muted">No combined tests yet.</p>`; FX.bindTilt(comboList); }
     const chapList = document.getElementById("chapter-list");
     if (chapList) { chapList.innerHTML = cards(shown.filter((t) => t.category === "chapter")) || `<p class="muted">No chapter tests yet.</p>`; FX.bindTilt(chapList); }
-    list.innerHTML = cards(shown.filter((t) => t.category !== "full" && t.category !== "combined" && t.category !== "chapter")) || `<p class="muted">No subject tests yet.</p>`;
+    const pyqList = document.getElementById("pyq-list");
+    if (pyqList) { pyqList.innerHTML = cards(shown.filter((t) => t.category === "pyq")) || `<p class="muted">No previous year papers yet.</p>`; FX.bindTilt(pyqList); }
+    list.innerHTML = cards(shown.filter((t) => t.category !== "full" && t.category !== "combined" && t.category !== "chapter" && t.category !== "pyq")) || `<p class="muted">No subject tests yet.</p>`;
     FX.bindTilt(fullList);
     FX.bindTilt(list);
   }
@@ -177,7 +180,7 @@
       return `
         <article class="card test-card tilt reveal in" style="--d:${i * 80}ms">
           <div class="tc-top">
-            <span class="exam-tag ${gate ? "gate" : "tnpsc"}">${esc(t.category === "full" ? "Full mock" : t.category === "combined" ? "Combined test" : t.category === "chapter" ? `Chapter test · ${t.subject}` : (t.subject || t.exam))}</span>
+            <span class="exam-tag ${gate ? "gate" : "tnpsc"}">${esc(t.category === "full" ? "Full mock" : t.category === "pyq" ? `Previous year paper · ${t.year}` : t.category === "combined" ? "Combined test" : t.category === "chapter" ? `Chapter test · ${t.subject}` : (t.subject || t.exam))}</span>
             ${badge}
           </div>
           <h3>${esc(t.title)}</h3>
@@ -282,6 +285,35 @@
         <span class="fm-go">${l.inProgress ? "Continue the test" : l.best ? "Take it again" : "Start the full test"} →</span>
       </a>`;
     }).join("");
+    // Previous year papers: glowing oscilloscope screens on a live bus-bar, one per exam year
+    const pyqEl = document.getElementById("quest-pyq");
+    if (pyqEl) {
+      const have = (G.pyqs || []), years = have.map((l) => l.t.year);
+      const upto = Math.max(2025, ...years), from = Math.min(2018, ...years);
+      const soon = []; for (let y = from; y <= upto; y++) if (!years.includes(y)) soon.push(y);
+      const wave = (k) => { let d = "M0 30"; for (let x = 0; x <= 200; x += 4) d += ` L${x} ${(30 - Math.sin((x / 200) * Math.PI * (4 + k % 3)) * 16 * (k % 2 ? 0.8 : 1)).toFixed(1)}`; return d; };
+      pyqEl.innerHTML = have.map((l, i) => {
+        const stamp = l.inProgress ? ["live", "In progress"] : l.best ? [l.best.pct >= Quest.PASS ? "pass" : "try", `Best ${l.best.pct}%`] : ["ready", "Real paper"];
+        return `
+        <a class="pyq tilt ${l.best ? "played" : ""} ${l.inProgress ? "live" : ""}" href="test.html?id=${encodeURIComponent(l.t.id)}" style="--i:${i}">
+          <span class="pyq-node" aria-hidden="true"></span>
+          <span class="pyq-top"><small>TNPSC AE · Technical</small><span class="tk-stamp ${stamp[0]}">${stamp[1]}</span></span>
+          <span class="pyq-scope" aria-hidden="true">
+            <svg class="pyq-trace" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="${wave(i)}"/></svg>
+            <span class="pyq-year">${l.t.year}</span>
+            <span class="pyq-read">${l.best ? `${l.best.pct}%` : "READY"}</span>
+          </span>
+          <span class="pyq-sub">${l.best ? `Your best: <b>${l.best.pct}%</b>` : "The real exam paper · worked solutions"}</span>
+          <span class="fm-stats"><span><b>${l.t.questions}</b>questions</span><span><b>${l.t.marks}</b>marks</span><span><b>${l.t.duration / 60} h</b>time</span></span>
+          ${Quest.starRow(l.stars)}
+          <span class="pyq-go">${l.inProgress ? "Continue the paper" : l.best ? "Write it again" : `Write the ${l.t.year} paper`} →</span>
+        </a>`;
+      }).join("") + (soon.length ? `
+        <div class="pyq-soon"><small>More papers on the way</small>
+          <div class="pyq-chips">${soon.map((y) => `<span class="pyq-chip"><i></i>${y}</span>`).join("")}</div>
+          <p>New previous year papers are being added one by one. Keep practising — every paper you write builds real exam confidence.</p></div>` : "");
+      FX.bindTilt(pyqEl);
+    }
     // Step 1: chapter-wise tests — one track of 3D chapter milestones per subject
     const chapEl = document.getElementById("quest-chapters");
     if (chapEl) {
@@ -446,7 +478,7 @@
           <li class="att ${cls}" style="--i:${Math.min(k, 12)}">
             <span class="att-meter mini-meter" style="--mt:${p >= 60 ? "#19d3b7" : p >= 40 ? "#ffb020" : "#ff5a6e"}">${meterSvg(p)}<b>${p}%</b></span>
             <div class="att-main"><b>${esc((t || a).title)}</b>
-              <small>${t && t.category === "full" ? "Full mock test" : t && t.category === "combined" ? "Combined subject test" : t && t.category === "chapter" ? "Chapter-wise test" : /^tnpsc-gs-day/.test(a.testId) ? "General Studies daily test" : /^tnpsc-gs-mock/.test(a.testId) ? "General Studies full mock test" : "Subject-wise test"} · ${new Date(a.at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</small>
+              <small>${t && t.category === "full" ? "Full mock test" : t && t.category === "pyq" ? "Previous year paper" : t && t.category === "combined" ? "Combined subject test" : t && t.category === "chapter" ? "Chapter-wise test" : /^tnpsc-gs-day/.test(a.testId) ? "General Studies daily test" : /^tnpsc-gs-mock/.test(a.testId) ? "General Studies full mock test" : "Subject-wise test"} · ${new Date(a.at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</small>
               <span class="att-chips"><span>Score <b>${esc(a.score)}</b> / ${esc(a.maxScore)}</span><span>Accuracy <b>${esc(a.accuracy)}%</b></span>${a.timeTaken ? `<span>Time <b>${fmtTime(a.timeTaken / 1000)}</b></span>` : ""}</span></div>
             <a class="btn glass small" href="test.html?id=${encodeURIComponent(resolve(a.testId))}&attempt=${encodeURIComponent(a.at)}">Result &amp; solutions →</a>
           </li>`;

@@ -45,7 +45,7 @@ window.Quest = (function () {
   };
 
   // Subject-wise tests that go with a notebook (e.g. "digital-electronics" → Analog and Digital Electronics tests).
-  const isSubj = (t) => t.category !== "full" && t.category !== "combined" && t.category !== "chapter";
+  const isSubj = (t) => t.category !== "full" && t.category !== "combined" && t.category !== "chapter" && t.category !== "pyq";
   const isChap = (t) => t.category === "chapter";
   const testsForNote = (slug) => {
     const subj = Object.keys(LOOK).find((k) => LOOK[k].notes.includes(slug));
@@ -98,6 +98,7 @@ window.Quest = (function () {
         stars: levels.reduce((x, l) => x + l.stars, 0), maxStars: levels.length * 3,
         next: levels.find((l) => !l.best || l.best.pct < PASS) || null };
     });
+    const pyqs = all.filter((t) => t.category === "pyq").sort((a, b) => (a.year || 0) - (b.year || 0)).map(level);
     const combos = all.filter((t) => t.category === "combined").sort((a, b) => (a.number || 0) - (b.number || 0)).map(level);
     const cleared = stations.filter((s) => s.cleared).length;
     const stg = STAGES.map((k) => [Math.min(k[0], subjects.length), k[1], k[2]]);
@@ -107,9 +108,9 @@ window.Quest = (function () {
       next: nx ? nx[0] : null, nextName: nx ? nx[1] : null };
     const taken = Object.keys(best).length;
     const avg = taken ? Math.round(Object.keys(best).reduce((x, id) => x + best[id].pct, 0) / taken) : null;
-    const allLevels = chapters.flatMap((c) => c.levels).concat(stations.flatMap((s) => s.levels), combos, mocks);
+    const allLevels = chapters.flatMap((c) => c.levels).concat(stations.flatMap((s) => s.levels), combos, mocks, pyqs);
     return {
-      stations, chapters, mocks, combos, cleared, rank, byId, last, taken, avg,
+      stations, chapters, mocks, pyqs, combos, cleared, rank, byId, last, taken, avg,
       arenaReady: cleared >= Math.min(ARENA_AFTER, stations.length),
       arenaNeed: Math.min(ARENA_AFTER, stations.length),
       stars: allLevels.reduce((x, l) => x + l.stars, 0), maxStars: allLevels.length * 3,
@@ -172,7 +173,7 @@ window.Quest = (function () {
         `Well done! You scored ${p}% in Chapter ${no}. Keep the momentum going with the next chapter of ${t.subject}.`);
       if (st) return go(st, `Excellent! You have completed all the chapters of ${t.subject}. Now take the subject-wise test to check the whole subject together.`);
     }
-    if (t.category !== "full") {
+    if (t.category !== "full" && t.category !== "pyq") {
       const st = stationOf(t);
       if (p < PASS) {
         const other = untaken(st);
@@ -272,12 +273,13 @@ window.Quest = (function () {
     if (!t) return;
     const s = stars(pct), rec = recommend(G);
     const ch = t.category === "chapter";
-    const st = t.category === "full" || t.category === "combined" || ch ? null : G.stations.find((x) => x.subject === t.subject);
-    const head = pct >= PASS ? (t.category === "full" ? "Excellent full mock performance!" : t.category === "combined" ? "Excellent combined test performance!" : ch ? "Chapter completed — well done!" : "Subject completed — well done!") : (t.category === "combined" ? "Good effort — let's strengthen these subjects" : ch ? "Good effort — let's strengthen this chapter" : "Good effort — let's strengthen this subject");
+    const pq = t.category === "pyq";
+    const st = t.category === "full" || pq || t.category === "combined" || ch ? null : G.stations.find((x) => x.subject === t.subject);
+    const head = pct >= PASS ? (t.category === "full" ? "Excellent full mock performance!" : pq ? "Excellent — you handled a real exam paper!" : t.category === "combined" ? "Excellent combined test performance!" : ch ? "Chapter completed — well done!" : "Subject completed — well done!") : (t.category === "combined" ? "Good effort — let's strengthen these subjects" : ch ? "Good effort — let's strengthen this chapter" : "Good effort — let's strengthen this subject");
     const lk = st ? st : ch ? look(t.subject) : { glyph: "★", tone: "y" };
     popup(`
       <div class="qpop-orb tone-${lk.tone}"><span>${esc(lk.glyph)}</span></div>
-      <p class="qpop-kicker">${st ? `Subject-wise test · ${esc(st.subject)}` : ch ? `Chapter-wise test · ${esc(t.subject)}` : t.category === "combined" ? "Combined subject test" : "Full mock test"}</p>
+      <p class="qpop-kicker">${st ? `Subject-wise test · ${esc(st.subject)}` : ch ? `Chapter-wise test · ${esc(t.subject)}` : t.category === "combined" ? "Combined subject test" : pq ? "Previous year paper" : "Full mock test"}</p>
       <h2>${head}</h2>
       ${starRow(s)}
       <p class="qpop-score"><b>${pct}%</b> in ${esc(t.title)}</p><p class="qpop-sub">Your stage: ${G.rank.icon} <b>${esc(G.rank.name)}</b> · ${G.cleared} of ${G.stations.length} subjects completed</p>
