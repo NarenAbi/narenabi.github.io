@@ -1,0 +1,626 @@
+# TNPSC CTSE (Interview Posts) 2024 Paper II, Electrical (Code 400, 19.11.2024 AN). P(question, options in order, answer index, explanation, fig, sec).
+# fig = (page, x0, y0, x1, y1) in 1/3-scale coordinates of the 300-dpi scan.
+Q = []
+def P(q, opts, a, e, fig=None, sec=None): Q.append(dict(q=q, o=opts, a=a, e=e, fig=fig, sec=sec))
+EC, EMF, MI, CS, EM, PS, AD, PE, DP, RE = ("Electric Circuits", "Electric & Magnetic Fields", "Measurements & Instrumentation",
+  "Control Systems", "Electrical Machines", "Power Systems", "Analog & Digital Electronics", "Power Electronics & Drives",
+  "Digital Processors & Communication", "Renewable Energy")
+
+
+S = RE
+P("The capacity of a cell (battery) is measured in",
+  ["Amperes", "Ampere-hours", "Watts", "Watt-hours"], 1,
+  "Battery capacity = charge it can deliver = current × time, in ==ampere-hours (Ah)==. Energy = Ah × voltage (Wh).\n• A 100 Ah battery can supply 5 A for 20 h (at its rated discharge rate).", sec=S)
+P("Select the incorrect statement about fuel cells.",
+  ["Fuel cells have few moving parts and hence less maintenance", "The emission levels of fuel cells are low", "Fuel cells are modular", "The noise levels of fuel cells are high"], 3,
+  "Incorrect: ==\"the noise levels of fuel cells are high\"== — fuel cells have no combustion and almost no moving parts, so they are very quiet. They are also clean (low emissions), modular and efficient (40–60 %).", sec=S)
+P("For proper operation of a fuel cell, the operating point is set in the ______ of the V-I characteristics.",
+  ["high load region", "low load region", "middle, near flat region", "any region, irrespective of load"], 2,
+  "A fuel cell's V-I curve has three regions: activation loss (steep drop at low current), ohmic (==middle, nearly flat linear region==) and concentration loss (sharp drop at high current). It is operated in the middle region for stable voltage and good efficiency.", sec=S)
+P("The vent plug in a battery is used",
+  ["for cooling the battery", "for preventing corrosion", "to pass out gases produced during the chemical reaction", "to breathe oxygen from the atmosphere"], 2,
+  "Vent plugs let the ==hydrogen and oxygen gases produced during charging escape== while stopping electrolyte spillage; they are also removed to top up distilled water.", sec=S)
+P("For the DC to DC converter shown, a battery of 25 V is connected and the input current is 4 A. At the output side, a voltmeter shows 50 V across the load and the output current is 1.8 A. Find the power lost in the converter.",
+  ["25 W", "10 W", "20 W", "15 W"], 1,
+  "P_{in} = 25 × 4 = 100 W; P_{out} = 50 × 1.8 = 90 W. Loss = ==10 W==, efficiency 90 % (a boost converter).", fig=(3, 205, 283, 668, 398), sec=S)
+P("Variable speed wind turbines are designed to achieve",
+  ["minimum aerodynamic efficiency", "maximum torque", "maximum aerodynamic efficiency", "minimum torque"], 2,
+  "By varying rotor speed with wind speed, the turbine keeps the optimum tip speed ratio and so the ==maximum power coefficient C_{p} (maximum aerodynamic efficiency)== — MPPT. They need power electronic converters (DFIG or full converter).", sec=S)
+P("Wind turbines with a high number of blades have",
+  ["low tip speed ratio", "high starting torque", "low tip speed ratio but a high starting torque", "neither (A) nor (B)"], 2,
+  "Many-bladed (multi-blade/American) rotors have high solidity: ==low tip speed ratio but high starting torque== — ideal for water pumping. Two/three-bladed rotors: high TSR, low starting torque, best for electricity.\n• TSR λ = ωR/V.", sec=S)
+P("Wind speed is measured by",
+  ["Odometers", "Anemometers", "Ammeter", "Weather vanes"], 1,
+  "==Anemometers== (cup, propeller, sonic) measure wind speed; a wind vane shows wind direction.", sec=S)
+P("Power in wind is",
+  ["directly proportional to the cube of wind velocity", "inversely proportional to the cube of wind velocity", "directly proportional to the square of wind velocity", "directly proportional to wind velocity"], 0,
+  "P = ½ρAV^{3}: ==proportional to the cube of wind velocity== (and to swept area, i.e. the square of blade length).", sec=S)
+P("A micro hydro scheme has the following data: gross power = 15 kW, head = 25 m, water discharge rate = 0.1 m^{3}/s. Assume the density of fresh water = 996 kg/m^{3}, g = 9.81 m/s^{2}. The overall efficiency of the micro hydro scheme is",
+  ["0.55", "0.51", "0.70", "0.61"], 3,
+  "Hydraulic power = ρgQH = 996 × 9.81 × 0.1 × 25 = 24.43 kW.\nη = 15/24.43 = ==0.61==.", sec=S)
+P("The wind speed (about 14 km/h or 4 m/s) at which the turbine output begins is called the",
+  ["Rated speed", "Cut-out speed", "Cut-in speed", "Average speed"], 2,
+  "==Cut-in speed== (≈ 3–4 m/s): output starts. Rated speed (≈ 12–15 m/s): rated power reached. Cut-out (≈ 25 m/s): turbine is stopped for safety.", sec=S)
+P("The following data are given for a wind turbine: blade length = 52 m, wind velocity = 12 m/s, air density = 1.23 kg/m^{3}, power coefficient = 0.4. The power generated by the wind turbine is",
+  ["3.5 MW", "6.3 MW", "8.8 MW", "10 MW"], 0,
+  "A = πr^{2} = π × 52^{2} = 8495 m^{2}.\nP = ½C_{p}ρAV^{3} = 0.5 × 0.4 × 1.23 × 8495 × 12^{3} ≈ 3.6 MW → ==≈ 3.5 MW==.", sec=S)
+P("A solar cell is an electrical device that converts the energy of light directly into electricity by the",
+  ["photovoltaic effect", "chemical effect", "atmospheric effect", "physical effect"], 0,
+  "The ==photovoltaic effect==: photons with energy above the band gap create electron–hole pairs that the p-n junction field separates, giving a voltage and current.", sec=S)
+P("A typical open circuit voltage of a (silicon) solar cell is",
+  ["12 V", "6 V", "3 V", "0.5 V"], 3,
+  "A single silicon cell gives V_{OC} ≈ ==0.5–0.6 V== (≈ 0.45 V at maximum power). Modules connect 36, 60 or 72 cells in series.", sec=S)
+P("The output of a single solar cell is of the order of",
+  ["1 W", "5 W", "10 W", "20 W"], 0,
+  "A typical cell (≈ 0.5 V, 2–3 A for a 10 cm cell) gives about ==1 W== (newer large cells up to ≈ 5 W). Panels of many cells give 100–550 W.", sec=S)
+P("A solar PV module having a total area of 1.646 m^{2} gives (at maximum power) a current of 8.08 A and a voltage of 29.72 V (printed '29.72%'). The short circuit current of the module is 8.48 A and the open circuit voltage is 37.34 V. Find the fill factor of the solar cell.",
+  ["75.83 %", "70.63 %", "83.45 %", "55.63 %"], 0,
+  "FF = (V_{mp}I_{mp})/(V_{oc}I_{sc}) = (29.72 × 8.08)/(37.34 × 8.48) = 240.1/316.6 = ==75.8 %==.\n• Efficiency = P_{max}/(G × A) = 240 W/(1000 × 1.646) ≈ 14.6 %.", sec=S)
+P("Energy conservation means",
+  ["reducing energy consumption by reducing the output", "increasing the output by consuming more energy", "reducing the energy consumption without compromising the quantity or quality of production", "reducing the energy consumption by reducing the production"], 2,
+  "Energy conservation = ==using less energy for the same quantity and quality of output== (efficient motors, LEDs, power factor correction, waste heat recovery).", sec=S)
+P("In a photovoltaic system, arrange the following from the smallest to the largest unit: (i) Module (ii) Array (iii) Solar cell (iv) Array field",
+  ["(ii), (iv), (i), (iii)", "(ii), (iv), (iii), (i)", "(iii), (ii), (iv), (i)", "(iii), (i), (ii), (iv)"], 3,
+  "==Cell → module (panel) → array → array field==: cells in series/parallel form a module; modules form an array; many arrays make an array field (solar park).", sec=S)
+P("Solar radiation received on the earth's surface without change in direction is called",
+  ["Total radiation", "Direct beam radiation", "Diffuse radiation", "Atmospheric radiation"], 1,
+  "==Beam (direct) radiation== comes straight from the sun without scattering; diffuse radiation is scattered by the atmosphere; total (global) = beam + diffuse.\n• Concentrating collectors use only beam radiation.", sec=S)
+P("At solar noon, the hour angle is",
+  ["zero degrees", "−90°", "+90°", "+180°"], 0,
+  "Hour angle ω = 15° × (solar time − 12 h): ==0° at solar noon==, negative in the morning, positive in the afternoon (15° per hour).", sec=S)
+
+S = AD
+P("The delay flip-flop is the",
+  ["JK", "D", "T", "SR"], 1,
+  "The ==D (delay/data) flip-flop== passes D to Q at the clock edge, delaying the input by one clock period: Q_{n+1} = D.\n• T: toggles when T = 1; JK: toggles when J = K = 1.", sec=S)
+P("Simplify the following expression using Boolean algebra: AB̅C(BD + CDE) + AC̅",
+  ["A(B̅DE + C̅)", "A(BD̅E + C)", "A(B̅D̅E̅ + C̅)", "A(B̅DE + C)"], 0,
+  "AB̅C·BD = 0 (B·B̅ = 0); AB̅C·CDE = AB̅CDE.\nExpression = AB̅CDE + AC̅ = A(C̅ + CB̅DE) = A(C̅ + B̅DE) = ==A(B̅DE + C̅)== (using X̅ + XY = X̅ + Y).", sec=S)
+P("For Y(A, B, C, D) = Σm(0, 2, 5, 7, 8, 10, 13, 15), the sum of products expression is",
+  ["A ⊕ B", "B ⊕ D", "B ⊙ D", "A ⊙ B"], 2,
+  "0, 2, 8, 10 → B̅D̅ (the four corners); 5, 7, 13, 15 → BD.\nY = B̅D̅ + BD = ==B ⊙ D== (XNOR).", sec=S)
+P("How many full adders are required to construct an m-bit parallel adder?",
+  ["m/2", "m − 1", "m", "m + 1"], 2,
+  "One full adder per bit: ==m full adders== (or m − 1 full adders + 1 half adder when there is no input carry).", sec=S)
+P("A 4-bit modulo-16 ripple counter uses J-K flip-flops. If the propagation delay of each flip-flop is 50 ns, the maximum clock frequency that can be used is",
+  ["20 MHz", "10 MHz", "8 MHz", "5 MHz"], 3,
+  "Ripple counter total delay = n × t_{pd} = 4 × 50 = 200 ns → f_{max} = 1/200 ns = ==5 MHz==.\n• A synchronous counter: f_{max} = 1/t_{pd} (one flip-flop delay + gates).", sec=S)
+P("Which of the following is not true about logic gates?",
+  ["It is a digital circuit that has one or more inputs but only one output", "It follows a logical relationship between input and output signals", "There is no logical relationship between input and output signals", "It is an electronic device that implements a boolean function"], 2,
+  "A logic gate always has a fixed ==logical relationship== between inputs and output (its truth table), so \"no logical relationship\" is not true.", sec=S)
+P("The output of a logic gate is 1 when all its inputs are at logic 0. The gate is a",
+  ["NOR gate", "AND gate", "OR gate", "XOR gate"], 0,
+  "All-zero inputs give 1 for ==NOR== (and also NAND and XNOR). Among the options only NOR does. AND, OR, XOR give 0.", sec=S)
+P("A Colpitts oscillator uses a",
+  ["tapped coil", "inductive feedback", "tapped capacitance", "no tuned LC circuit"], 2,
+  "Colpitts: ==tapped capacitance== (C_{1}, C_{2} with one L): f = 1/(2π√(LC_{T})), C_{T} = C_{1}C_{2}/(C_{1} + C_{2}).\n• Hartley: tapped inductance; Clapp: extra series C for stability.", sec=S)
+P("Calculate the duty cycle of the output of an astable multivibrator using timer 555. Assume R_{1} = 25 kΩ, R_{2} = 50 kΩ, C = 0.1 μF.",
+  ["60 %", "75 %", "50 %", "100 %"], 0,
+  "t_{H} = 0.693(R_{1} + R_{2})C, t_{L} = 0.693R_{2}C.\nD = (R_{1} + R_{2})/(R_{1} + 2R_{2}) = 75/125 = ==60 %==. f = 1.44/[(R_{1} + 2R_{2})C] = 115 Hz.", fig=(9, 328, 392, 562, 602), sec=S)
+P("In a two stage op-amp amplifier, if the input voltage of the first stage is 8 V and the output of the second stage is 40 V, then the overall gain of the amplifier is",
+  ["320", "25", "5", "32"], 2,
+  "Overall gain = V_{out}/V_{in} = 40/8 = ==5== (= product of the two stage gains).", sec=S)
+P("For the given ideal op-amp (non-inverting: +3 V at the + input, R from − input to ground, 3/2 R feedback), the output voltage is",
+  ["15 V", "9 V", "4.5 V", "7.5 V"], 3,
+  "Non-inverting gain = 1 + R_{f}/R = 1 + 1.5 = 2.5 → V_{o} = 2.5 × 3 = ==7.5 V==.", fig=(10, 305, 203, 578, 332), sec=S)
+P("A class B push-pull amplifier has R_{L} = 16 Ω and V_{CC} = 12 V. If the input AC signal produces a peak output voltage V_{m} = 6 V across R_{L}, the input (dc) power will be",
+  ["2.865 W", "6 W", "7.125 W", "28 W"], 0,
+  "I_{dc} = 2I_{m}/π, I_{m} = 6/16 = 0.375 A. P_{in} = V_{CC} × 2I_{m}/π = 12 × 0.2387 = ==2.865 W==.\nP_{out} = V_{m}^{2}/(2R_{L}) = 1.125 W → η = 39 % (maximum 78.5 % when V_{m} = V_{CC}).", sec=S)
+P("In an operational amplifier, the Common Mode Rejection Ratio (CMRR) is the ratio of",
+  ["differential gain A_{D} and common mode gain A_{CM}", "differential gain A_{D} and common mode voltage V_{CM}", "common mode gain A_{CM} and differential voltage V_{D}", "common mode gain A_{CM} and common mode voltage V_{CM}"], 0,
+  "CMRR = ==A_{D}/A_{CM}== (often in dB: 20 log). 741: about 90 dB. A high CMRR rejects noise common to both inputs.", sec=S)
+P("Which one of the following is not an application of the precision diode (precision rectifier circuit)?",
+  ["Rectifier", "Clipper", "Schmitt trigger", "Clamper"], 2,
+  "Op-amp precision diodes are used in half/full wave precision rectifiers, clippers (limiters), clampers and peak detectors. A ==Schmitt trigger== is a comparator with positive feedback — no diode needed.", sec=S)
+P("In op-amp μA741, the 'μA' represents the identifying initials used by the manufacturer",
+  ["Motorola", "Fairchild", "National Semiconductor", "Texas Instruments"], 1,
+  "'μA' is ==Fairchild's== prefix (the 741 was introduced by Fairchild in 1968). LM: National; MC: Motorola; CA: RCA; TL: Texas Instruments.", sec=S)
+P("A transistor has a collector current of 840 μA and β = 105. The value of the base current is",
+  ["8 μA", "0.8 μA", "8 mA", "0.8 mA"], 0,
+  "I_{B} = I_{C}/β = 840/105 = ==8 μA==.", sec=S)
+P("In a bridge rectifier circuit, the peak voltage is 5 V and the diode cut-in voltage is 0.7 V. The peak inverse voltage on each diode is",
+  ["4.3 V", "3.6 V", "9.3 V", "8.6 V"], 0,
+  "In a bridge, a reverse-biased diode sees the peak supply minus the drop of the conducting diode in parallel with it: PIV = V_{m} − V_{γ} = 5 − 0.7 = ==4.3 V== (ideally PIV = V_{m}).\n• Centre-tap full wave: PIV = 2V_{m}.", sec=S)
+P("Choose the right matches (op-amp input stage technology):\n(1) Lower input current noise – Bipolar\n(2) Lower input voltage noise – CMOS\n(3) Higher voltage gain – CMOS\n(4) High CMRR – Bipolar",
+  ["(2) and (3) are correct", "(3) and (4) are correct", "(1) and (2) are correct", "(1) and (3) are correct"], 1,
+  "As per the key, ==(3) and (4)==. CMOS inputs have very low input current noise (almost zero bias current), and bipolar inputs have lower input voltage noise — so (1) and (2) are swapped. CMOS stages give high voltage gain; bipolar stages give high CMRR.", sec=S)
+P("The number of depletion layers in an NPN transistor is",
+  ["Three", "Two", "One", "Four"], 1,
+  "A BJT has two p-n junctions (emitter–base and collector–base), hence ==two depletion layers==. The CB depletion layer is wider (reverse biased, lightly doped collector).", sec=S)
+P("In an N-P-N transistor, the leakage current is due to the",
+  ["flow of minority carriers from collector to emitter", "flow of holes from base to emitter", "flow of electrons from collector to base", "flow of holes from collector to base"], 3,
+  "I_{CBO} is the reverse saturation current of the reverse-biased CB junction, carried by minority carriers — in an NPN, ==holes from the n-type collector into the base== (and electrons from base to collector). It doubles for every ≈ 10 °C rise.", sec=S)
+
+S = EM
+P("Find the step angle of a variable reluctance stepper motor with 12 teeth on the stator and 8 rotor teeth.",
+  ["15°/step", "4°/step", "24°/step", "20°/step"], 0,
+  "Step angle = (N_{s} − N_{r}) × 360°/(N_{s}N_{r}) = 4 × 360/96 = ==15°/step== (24 steps per revolution).", sec=S)
+P("The maximum output torque of a permanent magnet synchronous motor is",
+  ["150 percent of the rated torque", "100 percent of the rated torque", "50 percent of the rated torque", "25 percent of the rated torque"], 0,
+  "As per the key, PMSMs can typically deliver about ==150 % of rated torque== for short periods (pull-out/overload capability).", sec=S)
+P("The short pitch angle (electrical) needed to eliminate the 5th harmonic in the phase voltage of an alternator is",
+  ["5°", "18°", "36°", "72°"], 2,
+  "K_{p5} = cos(5α/2) = 0 → 5α/2 = 90° → α = ==36°== (coil span 144°, i.e. 4/5 pitch).\n• Generally α = 180°/n to eliminate the n-th harmonic.", sec=S)
+P("If the input to the prime mover of an alternator (on infinite bus bars) is kept constant and the excitation is increased, the power factor becomes",
+  ["leading", "lagging", "not changing", "unity"], 1,
+  "Active power stays the same, but over-excitation makes the alternator supply more reactive power: its current becomes more ==lagging== (pf falls, lagging).\n• For a synchronous motor, over-excitation gives a leading pf.", sec=S)
+P("During hunting of a synchronous motor,",
+  ["negative phase sequence currents are generated", "harmonics are developed in the armature circuit", "the damper bars develop torque", "field excitation increases"], 2,
+  "Hunting = rotor oscillation about synchronous speed. The rotor moves relative to the field, so currents are induced in the ==damper bars, which develop a torque opposing the oscillation== (like an induction motor).", sec=S)
+P("A 4 pole, 3 phase, 50 Hz, star connected alternator has 60 slots with 4 conductors per slot. The coils are short pitched by 3 slots. If the phase spread is 60°, find the line voltage induced for a flux per pole of 0.943 Wb distributed sinusoidally in space. All the turns per phase are in series.",
+  ["13185 V", "15000 V", "440 V", "1250 V"], 0,
+  "m = 60/(4 × 3) = 5 slots/pole/phase; slot angle β = 180° × 4/60 = 12°.\nK_{d} = sin(5 × 6°)/(5 sin 6°) = 0.957. Pole pitch = 15 slots, so short by 3 slots = 36° → K_{p} = cos 18° = 0.951.\nTurns/phase = 60 × 4/(3 × 2) = 40.\nE_{ph} = 4.44 × 50 × 0.943 × 40 × 0.957 × 0.951 ≈ 7620 V → E_{L} = √3 × 7620 ≈ ==13185 V==.", sec=S)
+P("A 4 pole, 50 Hz single phase induction motor has a slip of 5 %. The speed of the motor will be",
+  ["1500 rpm", "1425 rpm", "1200 rpm", "1000 rpm"], 1,
+  "N_{s} = 120 × 50/4 = 1500 rpm; N = N_{s}(1 − s) = 1500 × 0.95 = ==1425 rpm==.", sec=S)
+P("A 400 V, 10 kW, 4 pole, 50 Hz, Y connected induction motor has a full load slip of 5 %. The output torque of the machine at full load is",
+  ["10 Nm", "77 Nm", "123 Nm", "67.05 Nm"], 3,
+  "N = 1425 rpm → ω = 2π × 1425/60 = 149.2 rad/s. T = P/ω = 10000/149.2 = ==67 Nm==.", sec=S)
+P("A 500 kVA transformer has constant losses of 500 W and copper losses at full load of 2000 W. At what load is the efficiency maximum?",
+  ["250 kVA", "500 kVA", "1000 kVA", "125 kVA"], 0,
+  "Maximum efficiency when Cu loss = iron loss: x = √(500/2000) = 0.5 → 0.5 × 500 = ==250 kVA==.", sec=S)
+P("The main purpose of performing the open-circuit test on a transformer is to measure its",
+  ["Cu loss", "core loss", "total loss", "insulation resistance"], 1,
+  "OC test (LV side, rated voltage, HV open) gives ==core (iron) loss== and the magnetising branch R_{0}, X_{0}. SC test (HV side, rated current) gives full-load Cu loss and R_{eq}, X_{eq}.", sec=S)
+P("When the rotor of a 3 phase induction motor is blocked, the slip is",
+  ["zero", "0.5", "0.1", "1"], 3,
+  "N = 0 → s = (N_{s} − 0)/N_{s} = ==1==. (s = 0 at synchronous speed.)", sec=S)
+# Q52 skipped: same question as 2019 Q141.
+P("A 100 kVA, 1100/400 V, 50 Hz 1φ transformer has 100 turns on the secondary winding. The number of turns on its primary will be",
+  ["550", "275", "2750", "5500"], 1,
+  "N_{1} = N_{2} × V_{1}/V_{2} = 100 × 1100/400 = ==275 turns==.", sec=S)
+P("The relation between synchronous speed, stator supply frequency and the number of stator poles of a 3φ IM is given by",
+  ["N_{s} = P/(120f)", "f = 120N_{s}/P", "f = PN_{s}/120", "N_{s} = 120P/f"], 2,
+  "N_{s} = 120f/P ⇔ ==f = PN_{s}/120==.", sec=S)
+P("The DC motor which can provide zero speed regulation at full load without any controller is the",
+  ["cumulative compound", "differential compound", "series", "shunt"], 1,
+  "In a ==differentially compounded== motor the series field weakens the flux as load rises, raising speed to offset the I_{a}R_{a} drop — speed can be held nearly constant (zero regulation). It is unstable at overloads, so it is rarely used.", sec=S)
+P("The direction of rotation of a DC compound motor can be reversed by interchanging the ______ connections.",
+  ["armature", "series field", "shunt field", "armature and series field both"], 0,
+  "Reverse ==only the armature== connections: both fields keep their direction, so the cumulative/differential nature is preserved. (Reversing the supply does not reverse a DC motor.)", sec=S)
+P("To overcome the problems arising from circulating currents through the brush contacts in lap wound armatures, ______ are used.",
+  ["dampers", "high resistance copper conductors", "interpoles", "equaliser rings"], 3,
+  "Unequal emfs in the parallel paths of a lap winding drive circulating currents through the brushes. ==Equaliser rings== join equipotential points so these currents flow through them instead.", sec=S)
+P("The current drawn by a 120 V dc motor of armature resistance 0.5 Ω and back emf 110 V is",
+  ["10 A", "20 A", "5 A", "2 A"], 1,
+  "I_{a} = (V − E_{b})/R_{a} = (120 − 110)/0.5 = ==20 A==.", sec=S)
+P("The critical resistance of a dc generator is the resistance of the",
+  ["armature winding", "field winding", "load", "brushes"], 1,
+  "Critical field resistance = slope of the OCC's initial straight part: the maximum ==field circuit resistance== at which a shunt generator will still build up voltage.", sec=S)
+P("The number of parallel paths in the armature winding of a four pole, wave connected DC machine having 22 coil sides is",
+  ["04", "02", "22", "01"], 1,
+  "Wave winding always has ==A = 2== parallel paths, whatever the number of poles. Lap winding: A = P (= 4 here).", sec=S)
+
+S = CS
+P("The figure shows a compensating network (R_{1} in parallel with C in series path, R_{2} across the output). The network is called a",
+  ["phase lag network", "phase lead – lag network", "phase lead network", "phase correcting network"], 2,
+  "V_{2}/V_{1} = R_{2}(1 + sR_{1}C)/(R_{1} + R_{2} + sR_{1}R_{2}C) = α(1 + sT)/(1 + αsT) with α = R_{2}/(R_{1} + R_{2}) < 1: zero nearer the origin than the pole → ==phase lead network== (improves transient response and PM).", fig=(17, 262, 712, 598, 872), sec=S)
+P("A phase lead compensation network",
+  ["decreases the system bandwidth", "speeds up the dynamic response", "is applied when error constants are specified", "reduces the steady-state error"], 1,
+  "A lead network adds positive phase near the gain crossover, increasing phase margin and ==bandwidth, so it speeds up the dynamic (transient) response==.\n• Lag network: reduces steady-state error (raises error constants), lowers bandwidth.\nNote: the copy's tick is on (C); that describes the use of a lag compensator, so the correct answer is (B).", sec=S)
+P("Consider the fourth-order system with characteristic equation s^{4} + 8s^{3} + 18s^{2} + 16s + 5 = 0. Determine the state of the system.",
+  ["Stable", "Unstable", "Quasi-stable", "Indeterminate"], 0,
+  "Routh: s^{4}: 1, 18, 5 | s^{3}: 8, 16 | s^{2}: (144 − 16)/8 = 16, 5 | s^{1}: (256 − 40)/16 = 13.5 | s^{0}: 5.\nNo sign change in the first column → ==stable==.", sec=S)
+P("The main difficulty in using the array method of the Routh–Hurwitz stability criterion is that",
+  ["it is difficult to compute the various entries of the table", "when one of the pivoting elements becomes zero, it has to be assumed to be a small number", "it is not very accurate", "it does not predict the system stability"], 1,
+  "If a first-column element becomes zero (others non-zero), it is ==replaced by a small positive ε== and the limit ε → 0 is taken. A whole row of zeros needs the auxiliary equation instead.", sec=S)
+P("In a Nyquist plot, the number of counter-clockwise encirclements of the critical point (−1 + j0) is given by (P = number of open-loop RHP poles, Z = number of closed-loop RHP poles)",
+  ["P + Z", "P + 2Z", "2P + Z", "P − Z"], 3,
+  "Nyquist: ==N = P − Z== (counter-clockwise encirclements of −1 + j0). For stability Z = 0, so N = P.\n(The paper prints 'N = Number of Zeros' — it means Z.)", sec=S)
+P("If the poles of the system lie in the right half of the s-plane, the system will be",
+  ["stable", "conditionally stable", "marginally stable", "unstable"], 3,
+  "RHP poles give growing exponentials → ==unstable==. LHP: stable; simple poles on the jω axis: marginally stable.", sec=S)
+P("The characteristic equation of a second order system is a_{2}s^{2} + a_{1}s + a_{0} = 0. The Routh array can be represented as",
+  ["s^{2}: a_{2}, a_{0} | s^{1}: a_{1}, 0 | s^{0}: a_{0}, 0", "s^{2}: a_{2}, a_{0} | s^{1}: a_{1}, 0 | s^{0}: 0, 0", "s^{2}: a_{2}, a_{0} | s^{1}: a_{1}, 0 | s^{0}: 0, a_{0}", "s^{2}: a_{0}, a_{2} | s^{1}: 0, a_{1} | s^{0}: 0, a_{0}"], 0,
+  "Row 1: a_{2}, a_{0}; row 2: a_{1}, 0; row 3: (a_{1}a_{0} − a_{2}·0)/a_{1} = ==a_{0}==.\n• A 2nd-order system is stable if all three coefficients have the same sign.", sec=S)
+P("A unity feedback system has G(s) = 80/[s(s + 40)]. The steady state error to a unit ramp input will be",
+  ["2.5", "0.5", "1.5", "4"], 1,
+  "Type 1: K_{v} = lim sG(s) = 80/40 = 2 → e_{ss} = 1/K_{v} = ==0.5==.", sec=S)
+P("The corner frequency of the factor 1/(1 + j2ω) is",
+  ["0.4", "0.2", "0.5", "1"], 2,
+  "1/(1 + jωT) with T = 2 → ω_{c} = 1/T = ==0.5 rad/s==; slope −20 dB/decade beyond it.", sec=S)
+P("The open loop transfer function of a feedback system is G(s)H(s) = K/[s(s + 4)(s^{2} + 4s + 20)]. Find the centroid (of the root locus asymptotes).",
+  ["−2", "−3", "−4", "−1"], 0,
+  "Poles: 0, −4, −2 ± j4; no zeros. σ = (Σpoles − Σzeros)/(n − m) = (0 − 4 − 2 − 2)/4 = ==−2==. Asymptote angles 45°, 135°, 225°, 315°.", sec=S)
+P("The Laplace transform of the error e(t) of a system is E(s) = 8(s + 3)/[s(s + 10)] (printed 'S(S+3)'). The steady state error of the system is",
+  ["3.6", "1.8", "2", "2.4"], 3,
+  "Final value theorem: e_{ss} = lim_{s→0} sE(s) = 8 × 3/10 = ==2.4==.\nNote: the numerator is printed S(S + 3); the 'S' is a misprint for 8 — with an s in the numerator e_{ss} would be 0.", sec=S)
+P("The transfer function V_{o}(s)/V_{i}(s) of the operational amplifier circuit shown (input: C_{1} = 1 F parallel R = 1 Ω; feedback: R_{2} = 1 Ω in series with C_{2} = 1 F) is",
+  ["(s + 1)^{2}/s", "−(s + 1)^{2}/s", "−(s + 1)/s", "1/s"], 1,
+  "Z_{1} = R ∥ (1/sC_{1}) = 1/(1 + s). Z_{f} = 1 + 1/s = (s + 1)/s.\nV_{o}/V_{i} = −Z_{f}/Z_{1} = ==−(s + 1)^{2}/s== (a PID controller).", fig=(21, 225, 195, 642, 398), sec=S)
+P("The transfer function of a system is 25/(s^{2} + 2s + 25). The system is",
+  ["a critically damped system", "an unstable system", "an over damped system", "an under damped system"], 3,
+  "ω_{n} = 5, 2ζω_{n} = 2 → ζ = 0.2 < 1 → ==under damped== (M_{p} ≈ 53 %).", sec=S)
+P("The inverted pendulum is called open loop unstable because",
+  ["the pendulum is unstable without applying any input", "the input and output are not compared with each other and it is always unstable", "the system does not stabilise in spite of the input", "of the torque on the pendulum"], 1,
+  "Without feedback (input and output not compared) the inverted pendulum always falls — it has a right-half-plane pole. ==Only closed-loop control can balance it== (as per the key, B).", sec=S)
+P("Delay time is the time required for the response to reach ______ of the final value in the first attempt.",
+  ["25 %", "50 %", "75 %", "90 %"], 1,
+  "t_{d}: ==50 %==. Rise time t_{r}: 10–90 % (overdamped) or 0–100 % (underdamped). Settling time: within 2 % or 5 %.", sec=S)
+P("The transfer function of a linear control system is G(s) = 100(s + 15)/[s(s + 4)(s + 10)]. In its Bode diagram, the value of gain at ω = 0.1 rad/s is",
+  ["20 dB", "40 dB", "60 dB", "80 dB"], 2,
+  "Time-constant form: K = 100 × 15/(4 × 10) = 37.5. At ω = 0.1, |G| ≈ 37.5/0.1 = 375 → 20 log 375 ≈ 51.5 dB.\nThe key gives ==60 dB== (taking 100/ω = 1000); 51.5 dB is closest to 60 dB among the options.", sec=S)
+P("Choose the right matches of the transfer function and systems:\n(1) Gain limited integrator – −1/(RCs)\n(2) Summing amplifier – RCs\n(3) Bandwidth limited differentiator – −RCs\n(4) Non-inverting amplifier – 1/(RCs)",
+  ["(1) and (3) are correct", "(1) and (2) are correct", "(2) and (3) are correct", "(3) and (4) are correct"], 0,
+  "Inverting integrator: −1/(sRC); inverting differentiator: −sRC — ==(1) and (3)==. A summer has resistive gain −R_{f}/R; a non-inverting amplifier 1 + R_{f}/R_{1}.", sec=S)
+P("A unity feedback system having G(s) = 16/[s(s + 8)] is a ______ system.",
+  ["critically damped", "over damped", "under damped", "undamped"], 0,
+  "CE: s^{2} + 8s + 16 = 0 → ω_{n} = 4, ζ = 8/(2 × 4) = 1 → ==critically damped== (repeated root at −4).", sec=S)
+P("Choose the incorrect force–current analogy of the following:\n(1) Displacement and inductance\n(2) Velocity and voltage\n(3) Mass and capacitance",
+  ["(1) only", "(1) and (2) only", "(3) only", "(2) and (3) only"], 0,
+  "Force–current: F ↔ i, M ↔ C, B ↔ 1/R, K ↔ 1/L, v ↔ voltage, ==displacement ↔ flux linkage== (not inductance). So only (1) is incorrect.\n• Force–voltage: M ↔ L, B ↔ R, K ↔ 1/C, x ↔ q, v ↔ i.", sec=S)
+P("Reduce the block diagram shown to the basic feedback loop and find the transfer function C(s)/R(s).",
+  ["1/(s^{2} + 12s + 44)", "1/(s^{2} + 12s + 22)", "1/(s^{2} + 14s + 22)", "1/(s^{2} + 14s + 44)"], 3,
+  "Let X = output of the second summer, so C = X/(s + 8). The outer (−1) feedback is taken from X, the inner (−1) from C.\nSecond summer: X = E/(s + 4) − C, with E = R − X.\nSolving: C/R = 1/[(s + 4)(s + 8) + (s + 4) + (s + 8)] … simplifying the loops: (s + 4)(s + 9) + (s + 8) = s^{2} + 14s + 44 → C/R = ==1/(s^{2} + 14s + 44)==.", fig=(23, 150, 728, 718, 902), sec=S)
+
+S = MI
+P("The threshold of an instrument is normally defined",
+  ["as the smallest measurable input change (non-zero value) which can be detected", "as the smallest measurable input which can be detected", "in terms of linearity of scale", "as a function of drift"], 1,
+  "Threshold: when the input is raised slowly ==from zero, the smallest input that gives a detectable output==.\n• Resolution (discrimination): the smallest input CHANGE that can be detected (from any non-zero value).\nNote: the copy's tick is on (A), which is the definition of resolution; the standard definition of threshold is (B).", sec=S)
+
+S = EMF
+P("Identify the correct relationship: ______ = I, where I = current, J = current density vector, n̂ = unit normal, A = area.",
+  ["∮ J^{2} · dl", "∬_{A} J · n̂ dA", "∬_{A} J^{2} · dA", "∬_{A} (J/n̂) dA"], 1,
+  "Current = flux of current density through the surface: ==I = ∬ J · n̂ dA== (= ∬ J · dS).", sec=S)
+P("The equation dH = I dL sin θ/(4πr^{2}) is given by ______ law.",
+  ["Ampere's", "Biot-Savart", "Faraday's", "Gauss"], 1,
+  "==Biot–Savart law==: field of a current element, dH = I dL sinθ/(4πr^{2}) (A/m).\n• It gives H = I/(2πr) for a long wire and I/(2a) at the centre of a loop.", sec=S)
+
+S = EC
+P("The equivalent inductance (reactance) of two coils A and B connected as in the figure (dots at the same ends, series aiding) is given by",
+  ["X_{L1} + X_{L2} − 2X_{M}", "X_{L1} + X_{L2} + X_{M}", "X_{L1} + X_{L2} − X_{M}", "X_{L1} + X_{L2} + 2X_{M}"], 3,
+  "Current enters both dotted terminals → fluxes aid: L_{eq} = L_{1} + L_{2} + 2M → ==X_{L1} + X_{L2} + 2X_{M}==. Series opposing: L_{1} + L_{2} − 2M.", fig=(25, 278, 625, 610, 728), sec=S)
+
+S = EMF
+P("Identify the statement that is not true of ferromagnetic materials.",
+  ["They have a large χ_{m}", "They have a fixed value of μ_{r}", "Energy loss is proportional to the area of the hysteresis loop", "They lose their non-linearity property above the Curie temperature"], 1,
+  "Ferromagnetic μ_{r} ==is not fixed== — it varies with H (non-linear B-H curve, saturation, hysteresis). Above the Curie temperature they become paramagnetic (linear).", sec=S)
+P("The conductance of an electric circuit is analogous in a magnetic circuit to",
+  ["flux", "reluctance", "permeance", "relative permeability"], 2,
+  "Resistance ↔ reluctance, so conductance (1/R) ↔ ==permeance (1/S)==. EMF ↔ MMF, current ↔ flux, conductivity ↔ permeability.", sec=S)
+
+S = EC
+P("A current of 2 A is flowing through an inductor of 100 mH. Find the energy stored in the inductor.",
+  ["0.2 J", "0.25 J", "0.3 J", "0.35 J"], 0,
+  "W = ½LI^{2} = 0.5 × 0.1 × 4 = ==0.2 J==.", sec=S)
+
+S = EMF
+P("To find ∇ · (∇ × A) = ?",
+  ["1", "∇A", "0", "∇^{2}A"], 2,
+  "Divergence of a curl is always ==zero==. Similarly ∇ × (∇V) = 0 (curl of a gradient).", sec=S)
+P("Calculate the capacitance of a parallel plate capacitor having a mica dielectric ε_{r} = 6, plate area 6.45 × 10^{−3} m^{2} and separation 2.54 × 10^{−4} m.",
+  ["1.349 nF", "1.5 pF", "1.349 pF", "1.5 F"], 0,
+  "C = ε_{0}ε_{r}A/d = 8.854 × 10^{−12} × 6 × 6.45 × 10^{−3}/2.54 × 10^{−4} = ==1.349 nF==.", sec=S)
+# Q90 skipped: same question as 2019 Q116.
+P("Verify whether the vector field E = yz a_{x} + xz a_{y} + xy a_{z} is both solenoidal and irrotational.\nAssertion [A]: Solenoidal and irrotational.\nReason [R]: ∇ · E = 0 and ∇ × E = 0.",
+  ["[A] is true but [R] is false", "Both [A] and [R] are true, and [R] is the correct explanation", "[A] is false, [R] is true", "Both [A] and [R] are true, but [R] is not the correct explanation"], 1,
+  "∇ · E = ∂(yz)/∂x + ∂(xz)/∂y + ∂(xy)/∂z = 0 → solenoidal.\n∇ × E: a_{x}(x − x) − a_{y}(y − y) + a_{z}(z − z) = 0 → irrotational (E = ∇(xyz)).\n==Both true and R explains A==.", sec=S)
+P("The electric flux and field intensity inside a conducting sphere are",
+  ["maximum", "minimum", "zero", "uniform"], 2,
+  "In electrostatics all charge resides on the surface of a conductor, so inside: ==E = 0 and D = 0==; the potential is constant (equal to the surface potential).", sec=S)
+P("Find the (motional) electric field when the velocity of the field (conductor) is 10 m/s and the flux density is 6 units.",
+  ["50 units", "60 units", "40 units", "70 units"], 1,
+  "E = v × B → |E| = vB = 10 × 6 = ==60 units== (V/m when B is in tesla).", sec=S)
+# Q94 skipped: same question as 2019 Q14.
+P("Find the law which may be obtained using Gauss's law as a reference.",
+  ["Faraday's law", "Ampere's law", "Coulomb's law", "Ohm's law"], 2,
+  "Apply Gauss's law to a sphere around a point charge: D = Q/(4πr^{2}) → F = Q_{1}Q_{2}/(4πεr^{2}) — ==Coulomb's law==.", sec=S)
+P("Which of the following relationships exists between electric flux density and electric field intensity?",
+  ["Linear", "Inversely linear", "Non-linear", "Inversely non-linear"], 0,
+  "D = εE: in a linear isotropic medium, D is ==linearly proportional== to E.", sec=S)
+P("Which of the following is a mathematically incorrect expression?",
+  ["Grad Div", "Div Curl", "Grad Curl", "Curl Grad"], 2,
+  "Gradient acts only on a scalar, but curl gives a vector — ==grad (curl A) is meaningless==. Grad div A, div curl A (= 0) and curl grad V (= 0) are valid.", sec=S)
+P("The electric flux density in a charge free region is D = 10x a_{x} + 5y a_{y} + Kz a_{z} μC/m^{2} (printed 'KZ^{2}'). Find the constant K.",
+  ["−20", "−25", "−15", "10"], 2,
+  "Charge free: ∇ · D = 0 → 10 + 5 + K = 0 → ==K = −15==.\nNote: with Kz^{2} as printed, ∇ · D = 15 + 2Kz could not be zero everywhere — the key's −15 uses Kz.", sec=S)
+P("In the xy-plane, Q_{1} = 100 μC at (2, 3, 0) m experiences a repulsive force of 7.5 N because of Q_{2} at (10, 6, 0) m. Find Q_{2}.",
+  ["608 μC", "668 μC", "688 μC", "638 μC"], 0,
+  "R^{2} = 8^{2} + 3^{2} = 73 m^{2}.\nQ_{2} = F R^{2}/(kQ_{1}) = 7.5 × 73/(9 × 10^{9} × 10^{−4}) = ==608 μC== (positive, since repulsive).", sec=S)
+P("The divergence of the field F = 30 a_{x} + 2xy a_{y} + 5xz^{2} a_{z} at (1, 1, −0.2) is",
+  ["0", "1", "2", "3"], 0,
+  "∇ · F = 0 + 2x + 10xz = 2(1) + 10(1)(−0.2) = 2 − 2 = ==0==.", sec=S)
+
+S = DP
+P("In a pulse code modulation (PCM) system, if the code word length is increased by 2 bits, the signal to quantisation noise ratio improves by a factor of",
+  ["2", "8", "16", "8/6"], 2,
+  "SQNR ∝ 2^{2n} (≈ 6n dB). +2 bits → 2^{4} = ==16== (+12 dB). Bandwidth rises in proportion to n.", sec=S)
+P("Any signal x(t) can be represented as",
+  ["x_{e}(t) + x_{o}(t)", "x_{e}(t) − x_{o}(t)", "x_{e}(t)/x_{o}(t)", "x_{e}(t) × x_{o}(t)"], 0,
+  "==x(t) = x_{e}(t) + x_{o}(t)==, with x_{e} = [x(t) + x(−t)]/2 and x_{o} = [x(t) − x(−t)]/2.", sec=S)
+P("A delta modulation system is required to maintain a minimum SNR of 60 dB. The minimum sampling rate for m(t) = 10 cos(200πt) to avoid slope overload distortion is",
+  ["10^{4} samples/s", "10^{6} samples/s", "10^{8} samples/s", "10^{10} samples/s"], 0,
+  "No slope overload: Δf_{s} ≥ Aω_{m}. With the step at this limit, the output SNR of DM (Lathi/Haykin) is SNR = 3f_{s}^{3}/(8π^{2}f_{m}^{2}B), here f_{m} = B = 100 Hz.\n10^{6} = 3f_{s}^{3}/(8π^{2} × 10^{6}) → f_{s}^{3} = 2.6 × 10^{13} → f_{s} ≈ 3 × 10^{4} samples/s → nearest option ==10^{4} samples/s==.\nNote: the copy's tick is on 10^{8}; the standard formula does not support it, so (A) is used here.", sec=S)
+P("The numbers of layers in the ISO/OSI model and the TCP/IP model are",
+  ["5 and 7", "7 and 5", "7 and 7", "5 and 5"], 1,
+  "OSI: ==7 layers== (physical, data link, network, transport, session, presentation, application). TCP/IP: ==5== (physical, data link, network, transport, application) — 4 in the original DoD model.", sec=S)
+P("Carson's rule for the bandwidth in frequency modulation is",
+  ["2Δf(1 + 1/β)", "2Δf(β + 1)", "2Δf(1/β)", "Δf(1 + 1/β)"], 0,
+  "B = 2(Δf + f_{m}) = 2Δf(1 + f_{m}/Δf) = ==2Δf(1 + 1/β)== = 2f_{m}(β + 1), where β = Δf/f_{m}.", sec=S)
+P("A special PCM system uses 16 channels of data, one of which is for identification and synchronisation. The sampling rate is 3.5 kHz and the word length is 6 bits. Find (i) the number of bits per frame (ii) the serial data rate.",
+  ["69, 300 kHz", "96, 336 kHz", "75, 400 kHz", "100, 500 kHz"], 1,
+  "Bits/frame = 16 × 6 = ==96==; data rate = 96 × 3.5 k = ==336 kbps==.", sec=S)
+P("Let the signal x(t) have Fourier transform X(ω). Consider y(t) = d/dt[x(t − t_{d})], where t_{d} is an arbitrary delay. The magnitude of the Fourier transform of y(t) is",
+  ["|X(ω)| · |ω|", "|X(ω)| · ω", "ω^{2} · |X(ω)|", "|ω| · |X(ω)| · e^{−jωt_{d}}"], 0,
+  "Y(ω) = jω e^{−jωt_{d}} X(ω). |jω| = |ω| and |e^{−jωt_{d}}| = 1 → ==|Y(ω)| = |ω| |X(ω)|== — a delay changes only the phase.\nNote: the copy's tick is on (D), but that is Y(ω) up to the j, not its magnitude.", sec=S)
+P("When the bilinear transformation is applied to H(s) = 4/[(s + 2)(s + 5)], the resulting digital filter has",
+  ["poles at −0.5 and −0.2", "poles at −2 and −5", "poles at −2/4 and −5/4", "zeros at 0 and 1"], 1,
+  "As per the key, ==(B)==, i.e. the analog poles at s = −2 and −5 are carried over (each LHP pole maps inside the unit circle, so stability is kept).\nStrictly, with s = (z − 1)/(z + 1) (T = 2) the poles go to z = −1/3 and −2/3, and two zeros appear at z = −1; none of the options shows this exactly.", sec=S)
+P("The periodicity of the signal x(n) = cos(2πn/5) + cos(2n/7) is",
+  ["35", "7", "5", "infinite (not periodic)"], 3,
+  "cos(2πn/5): N = 5. cos(2n/7): ω = 2/7, 2π/ω = 7π — not rational, so it is not periodic. The sum is ==not periodic (period infinite)==.", sec=S)
+P("The first five points of the eight point DFT of a real valued sequence are {0.25, 0.125 − j0.3018, 0, 0.125 − j0.0518, 0}. Determine the remaining 3 points.",
+  ["{0.125 + j0.0518, 0, 0.125 + j0.3018}", "{0.125 − j0.0518, 0, 0.125 + j0.3018}", "{0.125 + j0.0518, 0, 0.125 − j0.318}", "{1, 0, j}"], 0,
+  "Real x(n): X(N − k) = X*(k). X(5) = X*(3), X(6) = X*(2), X(7) = X*(1) → ==0.125 + j0.0518, 0, 0.125 + j0.3018==.", sec=S)
+P("Match List I (8085 instruction) with List II (type of addressing):\n(a) MOV A, M  (b) LXI H, E400H  (c) LDA F1CDH  (d) CMC\n1. Direct  2. Register  3. Implicit  4. Register indirect  5. Immediate",
+  ["a-5, b-4, c-1, d-3", "a-4, b-5, c-3, d-1", "a-5, b-4, c-2, d-3", "a-4, b-5, c-1, d-3"], 3,
+  "MOV A, M: register indirect (HL points to memory); LXI H: immediate; LDA addr: direct; CMC: implicit. → ==4, 5, 1, 3==.", sec=S)
+P("The number of address lines necessary to connect an 8K memory chip is",
+  ["10", "11", "12", "13"], 3,
+  "8K = 8192 = 2^{13} → ==13 address lines== (A0–A12).", sec=S)
+P("In the 8279 keyboard/display interface, the pins used to scan both the keyboard and the displays are",
+  ["OUT B3 – OUT B0", "RL7 – RL0", "DB7 – DB0", "SL3 – SL0"], 3,
+  "==Scan lines SL3–SL0== scan the key matrix and the display digits (decoded 1-of-4 or encoded up to 16). RL0–RL7 are return lines; OUT A/B carry display data.", sec=S)
+P("The internal data bus width of the 8279 is",
+  ["8 bits", "12 bits", "16 bits", "32 bits"], 0,
+  "8279 has an ==8-bit== bidirectional data bus (DB0–DB7), an 8-byte FIFO for keys and a 16-byte display RAM.", sec=S)
+P("RS 232 signal levels are not compatible with",
+  ["DTL", "TTL", "RTL", "CMOS"], 1,
+  "RS-232 uses −3 to −15 V for logic 1 and +3 to +15 V for 0 — not compatible with ==TTL (0/5 V)==; line drivers/receivers such as MAX232 (or 1488/1489) are needed.", sec=S)
+P("A memory read cycle in the 8085 requires ______ T states.",
+  ["4", "3", "2", "1"], 1,
+  "Memory read / write and I/O read / write: ==3 T-states== each. Opcode fetch: 4 T-states (6 for some instructions).", sec=S)
+P("A memory mapped I/O device has an address of 00F0H. Which of the following 8085 instruction sequences outputs the content of the accumulator to the I/O device?",
+  ["LXI H, 00F0H; MOV M, A", "LXI H, 00F0H; OUT M", "LXI H, 00F0H; OUT F0H", "LXI H, 00F0H; MOV A, M"], 0,
+  "In memory-mapped I/O, the device is treated as a memory location, so memory instructions are used: HL = 00F0H, then ==MOV M, A== writes A to it.\nNote: the copy's tick is on (B), but 'OUT M' is not an 8085 instruction; OUT works only for I/O-mapped ports.", sec=S)
+P("Which of the following (PIC18) instructions is a 2-byte instruction?",
+  ["BZ", "BNC", "GOTO", "BRA"], 3,
+  "As per the key: ==BRA==. In PIC18, BRA, BZ and BNC are all single-word (16-bit = 2-byte) branch instructions, while GOTO and CALL are two-word (4-byte) instructions.", sec=S)
+P("Suppose registers A and B contain 50H and 40H respectively. After execution of the MOV A, B instruction, the contents of registers A and B are",
+  ["40H, 40H", "50H, 40H", "50H, 50H", "60H, 40H"], 0,
+  "MOV A, B copies B into A (source unchanged): ==A = 40H, B = 40H==.", sec=S)
+# Q120 (MOV A,#9C / ADD A,#64H flags) is skipped: same question as 2024 Paper I Q59.
+
+S = PE
+P("A DC shunt motor takes a current of 80 A on a 480 V supply and runs at 960 rpm. The armature resistance is 0.25 Ω and the field resistance is 120 Ω. A chopper is used to control the speed of the motor at 400 rpm with constant torque. The on-period of the chopper is 3 ms. The field is supplied directly from the 480 V supply. Determine the frequency of the chopper.",
+  ["95.12 Hz", "102.48 Hz", "146.44 Hz", "130.05 Hz"], 2,
+  "I_{f} = 480/120 = 4 A → I_{a} = 76 A; E_{b1} = 480 − 76 × 0.25 = 461 V.\nConstant torque and flux → I_{a} stays 76 A; E_{b2} = 461 × 400/960 = 192.1 V.\nV_{a} = 192.1 + 19 = 211.1 V → α = 211.1/480 = 0.44.\nT = T_{on}/α = 3/0.44 = 6.83 ms → f = ==146.4 Hz==.", sec=S)
+P("The supply voltage of a dc chopper is 220 V and it delivers a load voltage of 88 V. If the chopper operates at 1 kHz, the non-conduction period of the switch is",
+  ["200 μs", "400 μs", "600 μs", "1000 μs"], 2,
+  "α = 88/220 = 0.4; T = 1 ms → T_{on} = 400 μs, T_{off} = ==600 μs==.", sec=S)
+# Q123 skipped: same question as 2019 Q75.
+P("Stator voltage control of an induction motor gives good efficiency for which of the following loads? (T = torque, ω = speed)",
+  ["T ∝ ω^{2}", "T = constant", "T ∝ ω", "T ∝ 1/ω"], 0,
+  "Stator voltage control raises slip (rotor loss = s × air-gap power), so it suits ==fan/pump loads (T ∝ ω^{2})==, whose torque falls sharply at low speed.", sec=S)
+P("When the machine works under braking, opposing the motion (in the forward direction of rotation), it is called",
+  ["forward braking", "forward motoring", "reverse braking", "reverse motoring"], 0,
+  "Four quadrants: I forward motoring, II ==forward braking== (speed +, torque −), III reverse motoring, IV reverse braking.", sec=S)
+P("A single-phase half bridge inverter has a resistive load R = 3 Ω and dc input voltage E_{dc} = 50 V. Calculate the RMS output voltage at fundamental frequency E_{1} and the output power P_{0}.",
+  ["15.76 V, 253 W", "22.5 V, 253 W", "22.5 V, 208.33 W", "15.76 W, 208.33 W"], 2,
+  "Square wave of ±E_{dc}/2 = ±25 V. E_{1} = (4 × 25)/(π√2) = 0.45E_{dc} = ==22.5 V==.\nRMS output = 25 V → P_{0} = 25^{2}/3 = ==208.33 W==.", sec=S)
+P("Assertion [A]: An online UPS provides zero transition time.\nReason [R]: The time required to go from normal to backup mode and vice versa is zero.",
+  ["[A] is true, [R] is false", "Both [A] and [R] are true, and [R] is the correct explanation", "[A] is false, [R] is true", "Both [A] and [R] are true, and [R] is not the correct explanation"], 1,
+  "In an online (double conversion) UPS the inverter always feeds the load from the battery-backed dc link, so mains failure causes ==no switchover — zero transfer time==. Offline UPS: a few ms transfer.", sec=S)
+P("There is an inherent short circuit protection in a",
+  ["voltage source inverter", "current source inverter", "AC voltage controller", "cyclo converter"], 1,
+  "A ==current source inverter== is fed through a large dc-link inductor, so a short circuit cannot make the current rise suddenly. A VSI needs fast fuses/protection.", sec=S)
+P("The converter which produces a lower average output voltage than the dc input voltage is known as a",
+  ["Cuk converter", "Buck-Boost converter", "Boost converter", "Buck converter"], 3,
+  "==Buck== (step-down): V_{o} = αV_{s}. Boost: V_{s}/(1 − α). Buck-boost and Cuk: αV_{s}/(1 − α) (inverted, either higher or lower).", sec=S)
+P("If T is the chopper circuit's time period and α is its duty cycle, the chopping frequency is",
+  ["T_{ON}/α", "T_{OFF}/α", "α/T_{ON}", "α/T_{OFF}"], 2,
+  "α = T_{ON}/T → T = T_{ON}/α → f = 1/T = ==α/T_{ON}==.", sec=S)
+P("What is the maximum output voltage of a 3φ bridge rectifier supplied with a line voltage of 440 V?",
+  ["528 V", "396 V", "594 V", "616 V"], 2,
+  "V_{dc} = (3√2/π)V_{L} = 1.35 × 440 = ==594 V== (at α = 0).", sec=S)
+P("A single phase ac voltage controller feeds power to a resistive load of 3 Ω from a 230 V, 50 Hz source. Calculate the maximum value of average thyristor current (at firing angle α = 0).",
+  ["34.512 A", "24.403 A", "17.262 A", "38.621 A"], 0,
+  "Each thyristor conducts one half-cycle: I_{T(avg)} = V_{m}/(πR) = 325.3/(3π) = ==34.51 A==.\n• I_{T(rms)} = V_{m}/(2R) = 54.2 A.", sec=S)
+P("A single phase transformer with a secondary voltage of 230 V, 50 Hz delivers power to a load R = 10 Ω through a half wave controlled rectifier. For a firing angle delay of 60°, determine the average output current.",
+  ["77.64 A", "7.764 A", "776.4 A", "0.7764 A"], 1,
+  "V_{dc} = (V_{m}/2π)(1 + cos α) = (325.3/2π)(1.5) = 77.65 V → I = ==7.765 A==.", sec=S)
+P("The fundamental current component of a full wave diode bridge rectifier is 3 A and the displacement factor is 0.9. When the supply current is purely sinusoidal, the input power factor of the circuit is",
+  ["zero", "0.9 lagging", "0.45 lagging", "0.707 lagging"], 1,
+  "PF = distortion factor × displacement factor. Purely sinusoidal current → distortion factor = 1 → PF = ==0.9 lagging==.", sec=S)
+P("Among 3-phase AC to DC converters, the one which requires a neutral point connection is the",
+  ["3-phase semi converter", "3-phase full converter", "3-phase half-wave converter", "3-phase full converter with diodes"], 2,
+  "The ==3-phase half-wave (3-pulse)== converter returns load current through the supply neutral; bridge converters do not need it.", sec=S)
+P("SCRs with a peak forward voltage rating of 1000 V and average on-state current of 40 A are used in a single phase mid point converter. Find the maximum voltage (V_{m}) of the converter. Use factor of safety = 2.5.",
+  ["500 V", "400 V", "600 V", "200 V"], 3,
+  "Working peak voltage = 1000/2.5 = 400 V. In a mid-point converter each SCR sees PIV = 2V_{m} → V_{m} = ==200 V==.\n• Bridge converter: PIV = V_{m} → V_{m} = 400 V.", sec=S)
+# Q137 skipped: same question as 2024 Paper I Q166.
+P("For the power semiconductor devices IGBT, MOSFET, diode and thyristor, which one of the following statements is true?",
+  ["All four are majority carrier devices", "All four are minority carrier devices", "IGBT and MOSFET are majority carrier devices whereas diode and thyristor are minority carrier devices", "MOSFET is a majority carrier device whereas IGBT, diode and thyristor are minority carrier devices"], 3,
+  "Only the ==MOSFET is a majority carrier device== (fast, no storage time). IGBT (bipolar output stage), p-n diode and thyristor conduct by minority carrier injection. Schottky diode: majority carrier.", sec=S)
+P("An RC snubber is used in parallel with the thyristor to",
+  ["reduce dV/dt across it", "reduce di/dt through it", "limit current through the thyristor", "ensure its conduction after the gate signal is removed"], 0,
+  "RC snubber across the SCR: limits ==dV/dt== (prevents false turn-on). A series inductor limits di/dt.", sec=S)
+P("A triac is equivalent to two thyristors connected",
+  ["in series", "in inverse series", "in parallel", "in inverse parallel"], 3,
+  "TRIAC = two SCRs in ==inverse parallel (anti-parallel)== with a common gate — it conducts in both directions; used in ac voltage control (fan regulators, dimmers).", sec=S)
+
+S = MI
+P("An instrument which is used to measure the level of illumination is a",
+  ["power analyser", "synergy meter", "multimeter", "lux meter"], 3,
+  "Illuminance (lumen/m^{2} = lux) is measured with a ==lux meter== (photocell type). Luminous intensity: photometer.", sec=S)
+
+S = PS
+P("When a long line is operating under no-load or light load, the receiving end voltage is greater than the sending end voltage. This is called the",
+  ["skin effect", "Ferranti effect", "Hall effect", "corona effect"], 1,
+  "==Ferranti effect==: the line charging current flowing through the series inductance raises V_{R} above V_{S}. Controlled by shunt reactors.", sec=S)
+P("Which of the following properties are associated with the SF_{6} circuit breaker?\n1. At atmospheric pressure its dielectric strength is 2 to 3 times that of air.\n2. Its molecules absorb free electrons in the arc path.\n3. Its arc time is a few ms.\n4. Its heat capacity below 6000 K is much larger than that of air.",
+  ["1, 2 and 3", "1, 2 and 4", "1, 3 and 4", "1, 2, 3 and 4"], 3,
+  "All are true — ==1, 2, 3 and 4==. SF_{6} is electronegative (captures electrons, fast recovery of dielectric strength), has 2–3 × the strength of air, high thermal conductivity/heat capacity, and quenches the arc within a few cycles (ms).", sec=S)
+P("A three phase circuit breaker is rated as 1500 A, 1000 MVA, 33 kV. Its breaking capacity is",
+  ["√3 × 1000 MVA", "1000 MVA", "1000/√3 MVA", "3 × 1000 MVA"], 1,
+  "The MVA rating of a breaker is its symmetrical breaking capacity: ==1000 MVA== (= √3 × kV × breaking kA). 1500 A is the continuous rated current.", sec=S)
+P("Arcing ground on transmission lines is prevented by connecting a suitable",
+  ["circuit breaker", "protective relay", "inductor in the neutral", "capacitor in the neutral"], 2,
+  "A Petersen coil (arc suppression coil) — ==an inductor in the neutral== — is tuned so that I_{L} cancels the capacitive earth-fault current: 3ωCL = 1/ω → L = 1/(3ω^{2}C).", sec=S)
+P("The Buchholz relay provides protection against faults in",
+  ["generators", "transformers", "transmission lines", "motors"], 1,
+  "Gas-actuated relay between the tank and conservator of oil-immersed ==transformers== (above about 500 kVA): alarm for slow gas build-up, trip for a surge of oil.", sec=S)
+P("The nodal admittance matrix (Y_{bus}) of a power system is not",
+  ["symmetric", "a square matrix", "a full matrix", "generally having dominant diagonal elements"], 2,
+  "Y_{bus} is square, symmetric (without phase shifters), diagonally dominant and ==sparse — not full== (each bus connects to only a few others, > 90 % zeros in big systems).", sec=S)
+P("The most common type of fault is the",
+  ["single-phase to ground", "phase-to-phase", "two-phase to ground", "three-phase to ground"], 0,
+  "LG faults ≈ ==70–80 %==, LL ≈ 15 %, LLG ≈ 10 %, LLL ≈ 5 % (rarest but most severe).", sec=S)
+P("If the fault current is 1000 A, the relay setting is 50 % and the CT ratio is 500 : 5, the plug setting multiplier is",
+  ["40", "4", "5", "10"], 1,
+  "Relay current = 1000 × 5/500 = 10 A. Pickup = 50 % × 5 A = 2.5 A. PSM = 10/2.5 = ==4==.", sec=S)
+P("For a 15 bus power system with 3 voltage controlled buses, the size of the Jacobian matrix is",
+  ["11 × 11", "12 × 12", "24 × 24", "28 × 28"], 3,
+  "As per the key, ==28 × 28 = 2(n − 1)==, which is the size in rectangular coordinates (each PV bus gets a |V|^{2} equation in place of Q).\nIn the usual polar form it would be (n − 1) + (n − 1 − m) = 14 + 11 = 25 × 25 (not an option).", sec=S)
+P("A 50 Hz, 4-pole turbo generator rated 100 MVA, 11 kV has an inertia constant of 8.0 MJ/MVA. Determine the stored energy in the rotor at synchronous speed.",
+  ["800 MJ", "1600 MJ", "400 MJ", "1000 MJ"], 0,
+  "Stored energy = H × S = 8 × 100 = ==800 MJ==. M = GH/(180f) = 800/9000 = 0.089 MJ-s/elec degree.", sec=S)
+P("Two insulator discs of identical capacitance C make up a string for a 22 kV, 50 Hz single phase overhead line. If the pin to earth capacitance is also C, the string efficiency is",
+  ["50 %", "75 %", "90 %", "86 %"], 1,
+  "m = C/C = 1. Lower disc: V_{2} = V_{1}(1 + m) = 2V_{1} → V = 3V_{1}.\nη = V/(n × V_{max}) = 3V_{1}/(2 × 2V_{1}) = ==75 %==.", sec=S)
+P("Match List 1 with List 2:\n(a) Buchholz relay  (b) Translay relay  (c) Negative sequence relay  (d) Distance relay\n1. Feeder  2. Transformer  3. Overhead transmission line  4. Generator",
+  ["a-1, b-2, c-3, d-4", "a-2, b-1, c-3, d-4", "a-2, b-1, c-4, d-3", "a-1, b-2, c-4, d-3"], 2,
+  "Buchholz – transformer; Translay (pilot wire differential) – feeder; negative sequence – generator (unbalanced loading heats the rotor); distance – transmission line → ==2, 1, 4, 3==.", sec=S)
+P("The relation between the insulation resistance and the length of a cable is",
+  ["directly proportional", "inversely proportional", "remains unchanged", "exponential rise"], 1,
+  "R_{ins} = (ρ/2πl) ln(R/r): the leakage paths are in parallel along the length, so insulation resistance is ==inversely proportional to length==.", sec=S)
+P("In the case of an HVDC system there is",
+  ["charging current but no skin effect", "no charging current but skin effect", "neither charging current nor skin effect", "both charging current and skin effect"], 2,
+  "With steady dc, f = 0: no capacitive charging current and ==no skin effect== — so no length limit for cables and the whole conductor area is used.", sec=S)
+P("The resultant weight per metre of the conductor and the vertical sag are given by ______ and ______ respectively, where w_{c} = weight of conductor/m, w_{i} = weight of ice/m, w_{w} = wind force/m, s = slant sag and θ = angle of the resultant weight.",
+  ["√[(w_{c} + w_{i})^{2} + w_{w}^{2}]; s cos θ", "√[(w_{c} + w_{w})^{2} + w_{i}^{2}]; s cos θ", "√[(w_{c} + w_{i})^{2} + w_{w}^{2}]; s sin θ", "√[(w_{c} + w_{w})^{2} + w_{i}^{2}]; s sin θ"], 0,
+  "Ice adds to the vertical weight and wind acts horizontally: w_{t} = ==√[(w_{c} + w_{i})^{2} + w_{w}^{2}]==; slant sag s = w_{t}l^{2}/8T, vertical sag = ==s cos θ==, tan θ = w_{w}/(w_{c} + w_{i}).", sec=S)
+P("If a generator of 250 MVA rating has an inertia constant of 6 MJ/MVA, its inertia constant on a 100 MVA base is",
+  ["15 MJ/MVA", "10.5 MJ/MVA", "6 MJ/MVA", "2.4 MJ/MVA"], 0,
+  "H_{new} = H_{old} × S_{machine}/S_{base} = 6 × 250/100 = ==15 MJ/MVA== (stored energy 1500 MJ is unchanged).", sec=S)
+P("The per unit impedance of a circuit element is 0.30. If the base kV and base MVA are both halved, the new value of the per unit impedance will be",
+  ["0.30", "0.60", "0.0030", "0.0060"], 1,
+  "Z_{pu} ∝ MVA_{b}/kV_{b}^{2}: new = 0.30 × (1/2)/(1/2)^{2} = ==0.60==.", sec=S)
+P("A generating station has a maximum demand of 30 MW, a load factor of 60 % and a plant capacity factor of 50 %. The reserve capacity of the plant is",
+  ["5 MW", "4 MW", "6 MW", "10 MW"], 2,
+  "Average load = 0.6 × 30 = 18 MW. Plant capacity = 18/0.5 = 36 MW. Reserve = 36 − 30 = ==6 MW==.", sec=S)
+P("A single phase transformer is rated at 2.5 kVA, 11/0.4 kV. If the leakage reactance is 0.96 Ω when referred to the low-voltage side, determine its leakage reactance in per unit.",
+  ["0.021 pu", "0.015 pu", "0.018 pu", "0.025 pu"], 1,
+  "Z_{base,LV} = (0.4 kV)^{2}/2.5 kVA = 160000/2500 = 64 Ω → X_{pu} = 0.96/64 = ==0.015 pu==.", sec=S)
+
+S = AD
+P("An 8 bit digital to analog converter has a full scale output voltage of 5 V. Its resolution is",
+  ["8 mV", "19.5 mV", "12 mV", "10 mV"], 1,
+  "Resolution = V_{FS}/2^{n} = 5/256 = ==19.5 mV== (5/255 = 19.6 mV if FS is taken at code 255). % resolution = 0.39 %.", sec=S)
+
+S = MI
+P("The reference voltage of a dual slope ADC is 5 V. The integrator has a capacitor of 1 μF and a resistance of 100 kΩ. The time taken to read an unknown voltage V_{x} is 0.2 s. Find V_{x}.",
+  ["2.1 V", "10 V", "2.5 V", "8 V"], 2,
+  "RC = 100 kΩ × 1 μF = 0.1 s. Taking the integrator to reach V_{ref} in the reading time: V_{x}t/RC = V_{ref} → V_{x} = 5 × 0.1/0.2 = ==2.5 V==.\n• Dual slope relation: V_{x}T_{1} = V_{ref}T_{2} — excellent noise (mains hum) rejection, slow.", sec=S)
+P("LED displays require",
+  ["a voltage of 1.2 V and a current of 20 mA", "a voltage of 25 V and a current of 20 mA", "a voltage of 1.2 V and a current of 100 mA", "a voltage of 25 V and a current of 100 mA"], 0,
+  "LEDs work at a low forward voltage (≈ 1.2–2 V) and ==about 10–20 mA== per segment. LCDs need far less power but are slower.", sec=S)
+P("A high permeability nickel-iron hydrogen-annealed material is used as the core in an LVDT",
+  ["to produce high noise", "to produce high null voltage", "to have low sensitivity", "to produce low harmonics"], 3,
+  "A high-permeability annealed Ni-Fe core keeps the magnetic circuit linear, giving ==low harmonics== and so a low null voltage and high sensitivity.", sec=S)
+P("Which one of the following devices can measure pressure directly?",
+  ["LVDT", "Strain gauge", "Rotameter", "Bourdon tube"], 3,
+  "A ==Bourdon tube== (primary sensing element) converts pressure directly into displacement on a dial. LVDT/strain gauge are secondary transducers; rotameter measures flow.", sec=S)
+P("In an LVDT, the two secondary voltages",
+  ["are independent of the core position", "vary unequally depending on the core position", "vary equally depending on the core position", "are always in phase quadrature"], 1,
+  "The secondaries are in series opposition; moving the core raises one and lowers the other — they ==vary unequally==. Output = E_{s1} − E_{s2}; zero at the null (centre) position, with a 180° phase change across it.", sec=S)
+P("The gap of a tape recorder head is 7 μm. Determine the speed of the tape for satisfactory response at 40000 Hz. Assume the wavelength of the recorded signal is 3 times greater than the gap of the recorder.",
+  ["2.8 m/s", "5.75 m/s", "840 m/s", "8.4 m/s"], 3,
+  "λ = 3 × 7 μm = 21 μm; v = fλ = 40000 × 21 × 10^{−6} = 0.84 m/s.\nThe key gives ==8.4 m/s== — this corresponds to a 70 μm gap; with the printed 7 μm the speed is 0.84 m/s (not among the options).", sec=S)
+P("The inductance of a moving iron instrument is given by L = (10 + 5θ − θ^{2}) μH (printed 'MH'), where θ is the deflection in radians from zero position. The spring constant is 12 × 10^{−6} Nm/rad. The deflection for a current of 5 A is",
+  ["90°", "94.8°", "96.8°", "92°"], 2,
+  "θ = (I^{2}/2K) dL/dθ, dL/dθ = (5 − 2θ) μH/rad.\n12 × 10^{−6}θ = ½ × 25 × (5 − 2θ) × 10^{−6} → 12θ = 62.5 − 25θ → θ = 1.689 rad = ==96.8°==.", sec=S)
+P("In a Wheatstone bridge R_{1} = 50 Ω, R_{2} = 65 Ω, R_{3} = 100 Ω and R_{x} is the unknown resistance when the galvanometer indicates zero. If R_{3} has a ±5 % tolerance on its nominal value, the range of R_{x} is",
+  ["117, 143 Ω", "120, 140 Ω", "125.75, 134.75 Ω", "123.5, 136.5 Ω"], 3,
+  "Balance: R_{1}R_{x} = R_{2}R_{3} → R_{x} = 65 × 100/50 = 130 Ω. ±5 % of R_{3} → ±5 % of R_{x}: ==123.5 to 136.5 Ω==.", fig=(50, 340, 250, 528, 402), sec=S)
+P("A true RMS meter (printed 'true ohm meter') measures the",
+  ["average of the instantaneous values of current", "average of the square of the instantaneous currents", "instantaneous current", "maximum value of current"], 1,
+  "A true RMS meter (thermocouple or electronic squaring type) responds to the ==mean of the squared instantaneous values== (then √), so it reads correctly for any waveform.", sec=S)
+P("Which bridge is used for the precise measurement of unknown capacitance and the dielectric loss of a capacitor?",
+  ["Schering bridge", "Maxwell's bridge", "Wheatstone bridge", "Maxwell's double bridge"], 0,
+  "==Schering bridge==: C and dissipation factor (tan δ) at high voltage. Maxwell / Hay / Anderson: inductance; Wien: frequency; Kelvin double bridge: low resistance.", sec=S)
+P("Determine R and L of the inductor in the bridge circuit shown (R_{2} = 600 Ω, R_{3} = 400 Ω, R_{4} = 1000 Ω in parallel with C_{4} = 0.5 μF).",
+  ["1000 Ω, 500 mH", "666.6 Ω, 180 mH", "240 Ω, 120 mH", "120 Ω, 240 mH"], 2,
+  "Maxwell inductance–capacitance bridge: R = R_{2}R_{3}/R_{4} = 600 × 400/1000 = ==240 Ω==; L = R_{2}R_{3}C_{4} = 600 × 400 × 0.5 × 10^{−6} = ==0.12 H==.\n• Q = ωC_{4}R_{4}; suitable for medium Q (1–10) coils.", fig=(51, 298, 232, 562, 458), sec=S)
+P("The inductance of an MI instrument is given by L = (12 + 6θ − θ^{2}) μH, where θ is the deflection in radians from zero. The spring constant is 12 × 10^{−6} Nm/rad (printed 10^{6}). Calculate the deflection for a current of 8 A.",
+  ["14.47°", "144.74°", "15.54°", "155.4°"], 1,
+  "12 × 10^{−6}θ = ½ × 64 × (6 − 2θ) × 10^{−6} → 12θ = 192 − 64θ → θ = 2.526 rad = ==144.7°==.", sec=S)
+P("The following readings are obtained for one month of 30 days: kVAh meter = 83830, kWh meter = 291940, demand indicator = 1400 kW. Find the average monthly load factor.",
+  ["0.289", "0.389", "0.189", "0.489"], 0,
+  "LF = energy/(MD × hours) = 291940/(1400 × 720) = ==0.29==. (The kVAh reading is not needed for load factor.)", sec=S)
+P("Phantom loading for testing of an energy meter is used",
+  ["to isolate the current and potential circuits", "to improve accuracy", "for meters having low current rating", "to test meters having large current rating for which loads may not be available in the laboratory, and it also reduces power loss during testing"], 3,
+  "Phantom (fictitious) loading supplies the pressure coil from normal voltage and the current coil from a separate low-voltage source — ==large-current meters can be tested with very little power==.", sec=S)
+P("A 250 μA ammeter has an internal resistance of 150 Ω. To extend its range to 1000 μA, the shunt resistance required is",
+  ["25 Ω", "50 Ω", "55 Ω", "30 Ω"], 1,
+  "R_{sh} = R_{m}/(m − 1) = 150/(4 − 1) = ==50 Ω==.", sec=S)
+P("In a single phase induction type energy meter, the lag adjustment is done to ensure that",
+  ["current coil flux lags the applied voltage by 90°", "pressure coil flux lags the applied voltage by 90°", "pressure coil flux is in phase with the applied voltage", "current coil flux lags the pressure coil flux by 90°"], 1,
+  "For correct registration the shunt (==pressure coil) flux must lag V by exactly 90°==; lag/shading bands or a copper loop fine-tune it. Light-load adjustment offsets friction; brake magnet sets speed.", sec=S)
+P("Three resistors R_{1} = 50 Ω ± 5 %, R_{2} = 60 Ω ± 5 % and R_{3} = 70 Ω ± 5 % are connected in series. The limiting error in ohm is",
+  ["±15 Ω", "±9 Ω", "±10 Ω", "±12 Ω"], 1,
+  "±(2.5 + 3 + 3.5) = ==±9 Ω== (5 % of 180 Ω). In series, absolute errors add.", sec=S)
+P("PMMC instruments have",
+  ["non-uniform scale", "high sensitivity", "uniform scale", "both (B) and (C)"], 3,
+  "T_{d} = BANI ∝ I and spring T_{c} = Kθ → θ ∝ I: ==uniform scale, high sensitivity==, low power, effective eddy-current damping. DC only.", sec=S)
+P("A step input of 5 A is applied to an ammeter. The pointer swings to 5.18 A and finally comes to rest at 5.02 A. Determine the percentage error in the instrument.",
+  ["0.2 %", "0.3 %", "0.4 %", "0.5 %"], 2,
+  "Error = (5.02 − 5)/5 × 100 = ==0.4 %== (steady-state). Overshoot = (5.18 − 5.02)/5.02 ≈ 3.2 %.", sec=S)
+
+S = EC
+P("A star connected network consists of three resistances 10 Ω, 10 Ω and 5 Ω. Convert it to the equivalent delta-connected network.",
+  ["40 Ω, 20 Ω, 20 Ω", "40 Ω, 15 Ω, 15 Ω", "15 Ω, 40 Ω, 15 Ω", "10 Ω, 15 Ω, 15 Ω"], 0,
+  "ΣR_{a}R_{b} = 100 + 50 + 50 = 200. R_{Δ} = 200/(opposite star arm): 200/5 = 40, 200/10 = 20, 200/10 = 20 → ==40, 20, 20 Ω==.", sec=S)
+P("Which one of the following statements is incorrect with respect to a delta connected three phase circuit?",
+  ["Line currents are 120° apart from each other", "Line currents are 30° behind the respective phase currents", "The angle between the line currents and the corresponding line voltages is 45° + φ", "Line current is √3 times the phase current"], 2,
+  "The angle between a line current and the corresponding line voltage is ==30° + φ== (used in two-wattmeter method: W_{1} = V_{L}I_{L}cos(30° − φ), W_{2} = V_{L}I_{L}cos(30° + φ)), not 45° + φ.", sec=S)
+P("A delta connected network (R_{ab} = 2 Ω, R_{ac} = 4 Ω, R_{bc} = 2 Ω) and its wye-equivalent are shown. The resistances R_{1} (at a), R_{2} (at b) and R_{3} (at c) in ohms are respectively",
+  ["1, 1 and 0.5", "0.5, 1 and 1", "1, 0.5 and 1", "0.5, 0.5 and 1"], 2,
+  "ΣR_{Δ} = 8 Ω. R_{Y} = product of the two adjacent delta arms/sum:\nR_{1} = 2 × 4/8 = 1, R_{2} = 2 × 2/8 = 0.5, R_{3} = 4 × 2/8 = 1 → ==1, 0.5, 1 Ω==.", fig=(54, 228, 232, 668, 398), sec=S)
+P("Find the Z-parameters for the T-network shown (5 kΩ and 3 kΩ series arms, 12 kΩ shunt arm).",
+  ["Z_{11} = 15 kΩ, Z_{12} = 17 kΩ, Z_{21} = 17 kΩ, Z_{22} = 12 kΩ", "Z_{11} = 17 kΩ, Z_{12} = 12 kΩ, Z_{21} = 12 kΩ, Z_{22} = 15 kΩ", "Z_{11} = 17 kΩ, Z_{12} = 15 kΩ, Z_{21} = 12 kΩ, Z_{22} = 15 kΩ", "Z_{11} = 15 kΩ, Z_{12} = 17 kΩ, Z_{21} = 17 kΩ, Z_{22} = 15 kΩ"], 1,
+  "T network: Z_{11} = 5 + 12 = ==17 kΩ==, Z_{22} = 3 + 12 = ==15 kΩ==, Z_{12} = Z_{21} = shunt arm = ==12 kΩ== (reciprocal).", fig=(54, 255, 612, 672, 770), sec=S)
+# Q185 skipped: same question as 2022 Q194.
+# Q186 skipped: same question as 2019 Q99.
+P("For the circuit shown (100 V dc, switch S, 2 MΩ, 0.5 μF in series), the voltage across R just after t = 0 and at t = 1 s will be",
+  ["100 V, 632 V", "0 V, 63.2 V", "100 V, 36.8 V", "0 V, 36.8 V"], 2,
+  "τ = RC = 2 × 10^{6} × 0.5 × 10^{−6} = 1 s. v_{R} = 100e^{−t/τ}: at 0^{+} the uncharged capacitor acts as a short → ==100 V==; at t = τ = 1 s → ==36.8 V==.", fig=(55, 205, 595, 525, 728), sec=S)
+P("The time constant of a series RL circuit is",
+  ["LR", "R/L", "e^{−R/L}", "L/R"], 3,
+  "τ = ==L/R== seconds (RC circuit: τ = RC). In one τ the current reaches 63.2 % of its final value.", sec=S)
+P("A series RC circuit consists of R = 10 Ω and C = 0.1 F. A constant voltage of 20 V is applied at t = 0. Determine the voltage across the resistor.",
+  ["20(1 − e^{−10t}) V", "20e^{−10t} V", "20e^{−t} V", "20(1 − e^{−t}) V"], 2,
+  "τ = RC = 1 s. i = (V/R)e^{−t/τ} → v_{R} = ==20e^{−t} V==; v_{C} = 20(1 − e^{−t}) V.", fig=(56, 268, 250, 565, 385), sec=S)
+P("Which one of the following statements is incorrect with respect to resonance in an RLC series circuit?",
+  ["Current is maximum", "Impedance is maximum", "Current is in phase with the applied voltage", "Capacitive reactance is equal to inductive reactance"], 1,
+  "At series resonance Z = R is ==minimum (not maximum)==, so current is maximum and in phase with V. (Parallel resonance: impedance maximum.)", sec=S)
+P("The neutral points of source and load are shorted to form the reference node in a single phase equivalent circuit, even if the neutral points are connected through an impedance in the actual circuit. This is because the neutral connection in a balanced circuit will",
+  ["not carry any current", "carry maximum current", "carry minimum current", "not carry zero current"], 0,
+  "In a balanced 3φ system I_{a} + I_{b} + I_{c} = 0, so the neutral ==carries no current== and any neutral impedance has no voltage drop.", sec=S)
+P("For the circuit shown (10 Ω, 0.1 H, 50 μF in series with 100 V rms), find the Q-factor.",
+  ["10", "447", "4.47", "71"], 2,
+  "Q = (1/R)√(L/C) = (1/10)√(0.1/50 × 10^{−6}) = 0.1 × 44.7 = ==4.47==. f_{0} = 1/(2π√(LC)) = 71.2 Hz.", fig=(57, 255, 215, 535, 382), sec=S)
+P("In a series RLC circuit operating below the resonant frequency, the current",
+  ["I leads V_{s}", "I lags V_{s}", "I is in phase with V_{s}", "is zero"], 0,
+  "Below f_{0}: X_{C} > X_{L} → circuit is capacitive → ==current leads==. Above f_{0}: inductive, current lags.", sec=S)
+P("A circuit with a resistor, inductor and capacitor in series is resonant at f_{0} Hz. If all the component values are doubled, the new resonant frequency is",
+  ["2f_{0}", "still f_{0}", "f_{0}/4", "f_{0}/2"], 3,
+  "f_{0} = 1/(2π√(LC)); LC becomes 4 times → f becomes ==f_{0}/2==. (R does not affect f_{0}.)", sec=S)
+P("When two resistances of equal value R are connected in parallel, the effective resistance is",
+  ["R", "R/2", "2R", "R^{2}"], 1,
+  "R × R/(R + R) = ==R/2==. n equal resistors in parallel: R/n.", sec=S)
+P("Norton's current I_{N} flowing between terminals A and B of the circuit shown (2 V with 5 Ω, 5 A current source pointing down, 2 Ω) is",
+  ["−4.6 A", "−5.4 A", "4.6 A", "5.4 A"], 0,
+  "Short A–B (2 Ω is shorted). The 2 V branch pushes 2/5 = 0.4 A into A; the 5 A source takes 5 A from A down to B.\nI_{N} (A to B through the short) = 0.4 − 5 = ==−4.6 A==. R_{N} = 5 ∥ 2 = 1.43 Ω.", fig=(58, 245, 412, 590, 540), sec=S)
+P("Determine the current flowing in the 2 Ω resistance in the network shown (15 A source, 6 Ω, 4 Ω, 2 Ω, 8 Ω, 7 Ω).",
+  ["67.5 A", "6.75 A", "6 A", "75 A"], 1,
+  "Right side: (8 + 7) ∥ 2 = 30/17 = 1.765 Ω; plus 4 Ω = 5.765 Ω.\nCurrent into 4 Ω = 15 × 6/(6 + 5.765) = 7.65 A.\nI_{2Ω} = 7.65 × 15/17 = ==6.75 A== (the paper prints the unit as Ω).", fig=(58, 262, 715, 598, 868), sec=S)
+P("Find i using the superposition theorem (6 V source, 5 Ω, dependent source 5V_{x}, 1 Ω across which V_{x} appears, 2 A source).",
+  ["10 A", "14 A", "16.5 A", "18 A"], 1,
+  "6 V alone: 6 − 5i_{1} + 5V_{x} − V_{x} = 0 with V_{x} = i_{1} → 6 − i_{1} = 0 → i_{1} = 6 A.\n2 A alone: V_{x} = i_{2} + 2 → −5i_{2} + 4(i_{2} + 2) = 0 → i_{2} = 8 A.\ni = 6 + 8 = ==14 A== (the dependent source stays active in each case).", fig=(59, 195, 175, 598, 318), sec=S)
+P("In the following circuit (12 V with 3 Ω and 24 V with 2 Ω in parallel across A–B, load 1.8 Ω), the current through the 1.8 Ω resistor is",
+  ["3.2 A", "6.4 A", "16 A", "7.2 A"], 1,
+  "Millman: V_{AB} = (12/3 + 24/2)/(1/3 + 1/2 + 1/1.8) = 16/1.389 = 11.52 V → I = 11.52/1.8 = ==6.4 A==.\n(Thevenin: V_{th} = 19.2 V, R_{th} = 1.2 Ω → 19.2/3 = 6.4 A.)", fig=(59, 295, 478, 562, 650), sec=S)
+P("The superposition theorem is not applicable for",
+  ["voltage calculations", "bilateral elements", "power calculations", "passive elements"], 2,
+  "Power ∝ I^{2} is not linear, so ==power cannot be superposed==. Superposition works for currents and voltages in linear, bilateral networks.", sec=S)
