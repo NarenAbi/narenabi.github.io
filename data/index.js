@@ -158,6 +158,19 @@ window.TEST_INDEX = [
     duration: 180
   },
   {
+    id: "tnpsc-ae-pyq-2025",
+    exam: "TNPSC AE",
+    category: "pyq",
+    subject: "Previous Year Paper",
+    year: 2025,
+    number: 7,
+    title: "TNPSC AE 2025 – Previous Year Technical Paper",
+    description: "The real TNPSC AE (Electrical) 2025 technical paper (CTSE Non-Interview Posts), conducted as a mock test with a clear worked solution for every question. 193 questions · 289.5 marks · 3 hours · no negative marking. Keep calm, read each question carefully, understand it and answer. All the best!",
+    questions: 193,
+    marks: 289.5,
+    duration: 180
+  },
+  {
     id: "tnpsc-ae-combined-01",
     exam: "TNPSC AE",
     category: "combined",
