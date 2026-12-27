@@ -50,10 +50,10 @@ assert total == 191
 
 test = {
   "id": "tnpsc-ae-pyq-2026", "exam": "TNPSC AE",
-  "title": "TNPSC AE 2026 – Previous Year Technical Paper",
+  "title": "TNPSC AE 2026 (Paper I) – Previous Year Technical Paper",
   "duration": 180, "negativeFraction": 0, "answerNotKnown": True,
   "instructions": [
-    "This is the TNPSC AE (Electrical) 2026 previous year technical paper (CTSE Non-Interview Posts, 20.08.2026), conducted here as a mock test. The questions are the same as in the exam; every answer has been worked out and explained. 9 questions that already appear in our other previous year papers are left out, so this paper has 191 questions.",
+    "This is the TNPSC AE (Electrical) 2026 previous year technical paper, Paper I (CTSE Non-Interview Posts, 20.08.2026), conducted here as a mock test. The questions are the same as in the exam; every answer has been worked out and explained. 9 questions that already appear in our other previous year papers are left out, so this paper has 191 questions.",
     "191 questions · 286.5 marks · 3 hours. Each question carries 1½ marks. There is no negative marking.",
     "Each question has options (A) to (D) and (E) Answer not known.",
     "Writing a real past paper shows you exactly how the exam asks its questions. Keep calm and be patient. Read each question carefully, understand it, and then give your answer. All the best!",

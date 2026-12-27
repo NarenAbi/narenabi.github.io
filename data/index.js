@@ -176,11 +176,26 @@ window.TEST_INDEX = [
     category: "pyq",
     subject: "Previous Year Paper",
     year: 2026,
+    paper: "Paper I",
     number: 8,
-    title: "TNPSC AE 2026 – Previous Year Technical Paper",
-    description: "The real TNPSC AE (Electrical) 2026 technical paper (CTSE Non-Interview Posts), conducted as a mock test with a clear worked solution for every question. 191 questions · 286.5 marks · 3 hours · no negative marking. Keep calm, read each question carefully, understand it and answer. All the best!",
+    title: "TNPSC AE 2026 (Paper I) – Previous Year Technical Paper",
+    description: "The real TNPSC AE (Electrical) 2026 technical paper (Paper I, CTSE Non-Interview Posts), conducted as a mock test with a clear worked solution for every question. 191 questions · 286.5 marks · 3 hours · no negative marking. Keep calm, read each question carefully, understand it and answer. All the best!",
     questions: 191,
     marks: 286.5,
+    duration: 180
+  },
+  {
+    id: "tnpsc-ae-pyq-2026-2",
+    exam: "TNPSC AE",
+    category: "pyq",
+    subject: "Previous Year Paper",
+    year: 2026,
+    paper: "Paper II",
+    number: 9,
+    title: "TNPSC AE 2026 (Paper II) – Previous Year Technical Paper",
+    description: "The real TNPSC AE (Electrical) 2026 technical paper (Paper II, CTSE Non-Interview Posts), conducted as a mock test with a clear worked solution for every question. 192 questions · 288 marks · 3 hours · no negative marking. Keep calm, read each question carefully, understand it and answer. All the best!",
+    questions: 192,
+    marks: 288,
     duration: 180
   },
   {
