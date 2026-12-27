@@ -90,6 +90,19 @@ window.TEST_INDEX = [
     duration: 180
   },
   {
+    id: "tnpsc-ae-pyq-2019",
+    exam: "TNPSC AE",
+    category: "pyq",
+    subject: "Previous Year Paper",
+    year: 2019,
+    number: 2,
+    title: "TNPSC AE 2019 – Previous Year Technical Paper",
+    description: "The real TNPSC AE (Electrical) 2019 technical paper, conducted as a mock test with a clear worked solution for every question. 200 questions · 300 marks · 3 hours · no negative marking. Keep calm, read each question carefully, understand it and answer. All the best!",
+    questions: 200,
+    marks: 300,
+    duration: 180
+  },
+  {
     id: "tnpsc-ae-combined-01",
     exam: "TNPSC AE",
     category: "combined",
