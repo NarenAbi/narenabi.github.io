@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="vendor/page-flip/stPageFlip.css?v=1">
-  <link rel="stylesheet" href="css/style.css?v=53">
+  <link rel="stylesheet" href="css/style.css?v=55">
 </head>
 <body class="book-page" data-wait="1">
   <header class="nav solid notes-nav" id="nav">
@@ -37,6 +37,7 @@
       <div class="book-title">
         <h1 id="book-title">Notebook</h1>
         <p id="book-sub" class="muted"></p>
+        <button class="dl-pill hidden" id="dl-pill" type="button">⬇ Download notes (PDF)</button>
       </div>
       <div class="book-mode" role="tablist" aria-label="Reading mode">
         <span class="on" role="tab" aria-selected="true">📖 Notebook</span>
@@ -69,6 +70,7 @@
       <button class="bb" id="bb-zoom" type="button" aria-label="Zoom page">🔍 <span>Zoom</span></button>
       <button class="bb" id="bb-warm" type="button" aria-label="Warm reading light" aria-pressed="false">🌙 <span>Warm light</span></button>
       <button class="bb" id="bb-full" type="button" aria-label="Full screen">⛶ <span>Full screen</span></button>
+      <button class="bb bb-dl hidden" id="bb-dl" type="button" aria-label="Download these notes as a PDF">⬇ <span>Download PDF</span></button>
     </div>
     <div class="book-progress" aria-hidden="true"><span id="bp-bar"></span></div>
     <div class="bk-segs hidden" id="bk-segs" aria-label="Chapters – tap one to jump there"></div>
@@ -115,7 +117,8 @@
   <script src="js/auth.js?v=5"></script>
   <script src="js/notes-common.js?v=1"></script>
   <script src="vendor/page-flip/page-flip.browser.js?v=1"></script>
-  <script src="js/notebook.js?v=7"></script>
+  <script src="js/notes-download.js?v=2"></script>
+  <script src="js/notebook.js?v=9"></script>
   <script src="js/copyright.js?v=3"></script>
   <script src="js/community.js?v=2"></script>
 </body>

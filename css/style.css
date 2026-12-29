@@ -2443,3 +2443,50 @@ body.lang-ta .explanation.ta { margin-top: 0; }
 @keyframes pyqBlink { 50% { opacity: .25; } }
 @media (max-width: 760px) { .pyq-row { grid-template-columns: 1fr; gap: 30px; } .pyq-year { font-size: 2.6rem; } }
 @media (prefers-reduced-motion: reduce) { .pyq-pulse, .pyq-trace path, .pyq-year, .pyq-chip i { animation: none !important; } .pyq-trace path { stroke-dashoffset: 0; } }
+
+/* ---- Notebook: Download PDF button and dialog (js/notes-download.js) ---- */
+.bb.bb-dl { background: linear-gradient(135deg, #19d3b7, #2f8cff); color: #fff; border-color: transparent; font-weight: 700; box-shadow: 0 6px 18px rgba(47, 140, 255, .35); }
+.bb.bb-dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.dl-modal { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 1rem; background: rgba(8, 12, 36, .62); backdrop-filter: blur(6px); animation: dlIn .25s ease; }
+@keyframes dlIn { from { opacity: 0; } to { opacity: 1; } }
+.dl-card { width: min(520px, 100%); max-height: 92vh; overflow: auto; padding: 1.5rem 1.4rem 1.2rem; border-radius: 24px; color: #eef1ff;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(25, 211, 183, .22), transparent 60%), radial-gradient(120% 90% at 100% 100%, rgba(139, 92, 246, .28), transparent 60%), #121a45;
+  border: 1px solid rgba(255, 215, 106, .45); box-shadow: 0 24px 70px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.dl-ico { width: 58px; height: 58px; margin: 0 auto .6rem; display: grid; place-items: center; font-size: 1.7rem; border-radius: 50%; color: #fff;
+  background: linear-gradient(135deg, #19d3b7, #2f8cff); box-shadow: 0 0 0 6px rgba(47, 140, 255, .18), 0 0 30px rgba(25, 211, 183, .55); animation: dlPulse 2.2s ease-in-out infinite; }
+@keyframes dlPulse { 50% { box-shadow: 0 0 0 10px rgba(47, 140, 255, .08), 0 0 44px rgba(25, 211, 183, .75); } }
+.dl-card h3 { margin: 0; text-align: center; font-size: 1.2rem; color: #fff; }
+.dl-sub { margin: .3rem 0 .9rem; text-align: center; color: #a9f0e2; font-size: .9rem; }
+.dl-names { padding: .6rem .8rem; border-radius: 14px; background: rgba(255, 215, 106, .12); border: 1px dashed rgba(255, 215, 106, .6); color: #ffe9a8; font-size: .88rem; text-align: center; }
+.dl-names b { color: #fff; }
+.dl-terms { list-style: none; margin: .9rem 0; padding: 0; display: grid; gap: .45rem; font-size: .9rem; line-height: 1.4; }
+.dl-terms li { padding-left: 1.6rem; position: relative; }
+.dl-terms li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+.dl-terms li.ok::before { content: "✔"; color: #4be3c4; }
+.dl-terms li.no::before { content: "✘"; color: #ff8f8f; }
+.dl-agree { display: flex; gap: .55rem; align-items: center; padding: .6rem .75rem; border-radius: 12px; background: rgba(255, 255, 255, .06); font-size: .9rem; cursor: pointer; }
+.dl-agree input { width: 18px; height: 18px; accent-color: #19d3b7; }
+.dl-prog { margin-top: .9rem; }
+.dl-bar { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.dl-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #19d3b7, #2f8cff, #8b5cf6); box-shadow: 0 0 14px rgba(25, 211, 183, .8); transition: width .2s; }
+.dl-msg { display: block; margin-top: .4rem; font-size: .85rem; color: #c9d2ff; text-align: center; }
+.dl-foot { display: flex; justify-content: flex-end; gap: .6rem; margin-top: 1rem; }
+.dl-foot button { padding: .65rem 1.1rem; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); color: #fff; font-weight: 700; cursor: pointer; }
+.dl-foot .dl-go { border: 0; background: linear-gradient(135deg, #19d3b7, #2f8cff); box-shadow: 0 8px 22px rgba(47, 140, 255, .4); }
+.dl-foot .dl-go:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+@media (max-width: 760px) { .bb.bb-dl { display: none; } }
+.dl-pill { display: inline-flex; align-items: center; gap: .4rem; margin-top: .45rem; padding: .4rem .85rem; border: 0; border-radius: 99px; font: inherit; font-size: .85rem; font-weight: 700; color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, #19d3b7, #2f8cff); box-shadow: 0 6px 18px rgba(47, 140, 255, .35); }
+.dl-pill:hover { filter: brightness(1.08); }
+.dl-card { max-height: 92dvh; }
+@media (max-width: 560px) {
+  .dl-card { padding: 1.1rem 1rem .9rem; border-radius: 20px; }
+  .dl-ico { width: 46px; height: 46px; font-size: 1.3rem; margin-bottom: .4rem; }
+  .dl-card h3 { font-size: 1.05rem; }
+  .dl-sub { margin: .2rem 0 .6rem; font-size: .82rem; }
+  .dl-names { font-size: .8rem; padding: .5rem .6rem; }
+  .dl-terms { font-size: .82rem; gap: .3rem; margin: .6rem 0; }
+  .dl-agree { font-size: .84rem; }
+  .dl-foot { position: sticky; bottom: -.9rem; margin: .8rem -1rem -.9rem; padding: .7rem 1rem; background: #121a45; border-radius: 0 0 20px 20px; }
+  .dl-foot button { flex: 1; }
+}

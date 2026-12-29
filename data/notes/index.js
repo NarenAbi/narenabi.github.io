@@ -1,6 +1,6 @@
 // Quick revision notes, one entry per subject, shown on notes.html.
 // status: "ready" (notes file exists in data/notes/<slug>.js) or "soon" (card shows "Coming soon").
-// book: the handwritten-style notebook (flipbook page images; read on the site, no download). quick: false = notebook only, no typed quick notes.
+// book: the handwritten-style notebook (flipbook page images; downloadable as a name-stamped, copy-protected PDF). quick: false = notebook only, no typed quick notes.
 // To publish a subject: add data/notes/<slug>.js, then set status "ready", topics, minutes and updated here.
 window.NOTES_INDEX = [
   { slug: "circuits", subject: "Electrical Circuits", glyph: "Ω", tone: "r", status: "ready", quick: false,

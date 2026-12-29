@@ -1,4 +1,4 @@
-// Notebook reader: a 3D page-turning flipbook of the handwritten-style notes (page images; read on the site only — no download, save or print).
+// Notebook reader: a 3D page-turning flipbook of the handwritten-style notes (page images). The ⬇ Download PDF button builds a name-stamped, copy-protected PDF (js/notes-download.js).
 (function () {
   const { esc, showUser } = NotesKit;
   const slug = new URLSearchParams(location.search).get("s") || "";
@@ -359,6 +359,10 @@
     let start = 0;
     try { start = Math.max(0, Math.min(total - 1, parseInt(localStorage.getItem(KEY), 10) || 0)); } catch (e) {}
     book.title = meta.subject;
+    if (window.NotesDownload) {
+      const dl = () => NotesDownload.open({ book, subject: meta.subject, who: u ? Auth.displayName(u) : "" });
+      ["bb-dl", "dl-pill"].forEach((id) => { $(id).classList.remove("hidden"); $(id).onclick = dl; });
+    }
     loadToc().then(() => {
       build(start);
       if (window.FTS && FTS.ready) FTS.ready("notes"); else document.body.dataset.readyKind = "notes";
