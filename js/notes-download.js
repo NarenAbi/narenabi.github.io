@@ -43,7 +43,7 @@
     ctx.fillStyle = "#ffffff"; ctx.font = "700 17px 'Segoe UI', Roboto, Arial, sans-serif";
     ctx.fillText("© " + Y + " " + AUTH + " · All rights reserved", 22, H + 20);
     ctx.fillStyle = "#c9d2ff"; ctx.font = "500 14.5px 'Segoe UI', Roboto, Arial, sans-serif";
-    ctx.fillText("Free study copy" + (who ? " for " + who : "") + " · Not for sale, editing or re-uploading · Share the link: " + SITE, 22, H + 42);
+    ctx.fillText("Not for sale, editing or re-uploading · Share the link: " + SITE, 22, H + 42);
     ctx.textAlign = "right"; ctx.fillStyle = "#ffd76a"; ctx.font = "700 15px 'Segoe UI', Roboto, Arial, sans-serif";
     ctx.fillText(n + " / " + total, W - 22, H + 42);
   }
@@ -92,7 +92,7 @@
     x.fillStyle = "#c9d2ff"; x.font = "500 21px 'Segoe UI', Roboto, Arial, sans-serif";
     wrapText(x, "Every page carries the authors’ names. Copying or reproducing them in any form without written permission is prohibited.", bx + 34, ty + 12, bw - 68, 30);
     x.textAlign = "center"; x.fillStyle = "#ffd76a"; x.font = "700 24px 'Segoe UI', Roboto, Arial, sans-serif";
-    x.fillText("Free study copy" + (who ? " for " + who : "") + " · downloaded " + today(), W / 2, H - 120);
+    x.fillText("Downloaded " + today(), W / 2, H - 120);
     x.fillStyle = "#ffffff"; x.font = "600 26px 'Segoe UI', Roboto, Arial, sans-serif"; x.fillText(SITE, W / 2, H - 76);
     return c;
   }
