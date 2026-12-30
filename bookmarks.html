@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Revision Vault · Saved Questions – Free Test Series</title>
+  <meta name="description" content="Your saved questions from every test, in one place: revise them, practise them again and mark them as mastered.">
+  <meta name="theme-color" content="#0b1022">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1022'/%3E%3Cpath d='M18 4 8 18h7l-2 10 10-14h-7z' fill='%2319d3b7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=57">
+</head>
+<body class="vault-page">
+  <header class="nav solid notes-nav" id="nav">
+    <a class="brand" href="index.html" aria-label="Free Test Series home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 10-14h-7z" fill="#19d3b7"/></svg>
+      <span class="brand-text">Free<b>Test</b>Series</span>
+    </a>
+    <nav class="nav-tabs" aria-label="Sections">
+      <a href="index.html#tests" title="Electrical Engineering tests: subject-wise, chapter-wise and full mock tests"><span class="t-long">⚡ EEE Tests</span><span class="t-short">⚡ Tests</span></a>
+      <a href="gs.html" title="General Studies: 40-day tests, full mock tests and revision notebooks"><span class="t-long">📘 General Studies</span><span class="t-short">📘 GS</span></a>
+      <a href="notes.html" title="Electrical Engineering revision notebooks for every technical subject"><span class="t-long">📚 EEE Notes</span><span class="t-short">📚 Notes</span></a>
+      <a class="active tab-vault" aria-current="page" href="bookmarks.html" title="Revision Vault: every question you saved from your tests"><span class="t-long">🔖 Saved</span><span class="t-short">🔖</span></a>
+    </nav>
+    <div class="user-chip hidden" id="user-chip">
+      <span class="avatar" id="user-avatar" aria-hidden="true"></span>
+      <span class="user-name" id="user-name"></span>
+      <button class="btn glass small" id="btn-logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="vz" id="vz">
+    <div class="vz-sky" aria-hidden="true"></div>
+    <div class="wrap vz-inner">
+      <section class="vz-hero">
+        <div class="vz-copy">
+          <p class="quest-kicker"><span class="bolt">🔖</span> My Revision Vault</p>
+          <h1>Every question you saved, <span class="grad">ready for revision</span></h1>
+          <p class="muted">Tricky questions, new facts and the ones you got wrong — all collected from your tests in one place. Revise them, practise them again, and mark each one <b>Mastered</b> when you know it well. Small, regular revision is how toppers are made.</p>
+          <div class="vz-stats" id="vz-stats"></div>
+        </div>
+        <div class="vz-stage" id="vz-stage" aria-hidden="true">
+          <div class="vz-orbit o1"></div><div class="vz-orbit o2"></div>
+          <div class="vz-ring" id="vz-ring"></div>
+          <div class="vz-core"><span class="vz-gem"></span><b id="vz-core-n">0</b><small>saved</small></div>
+          <div class="vz-floor"></div>
+          <p class="vz-drag">Drag to turn the vault</p>
+        </div>
+      </section>
+
+      <div class="lib-cr copyright-slot compact"></div>
+
+      <section class="vz-panel" id="vz-panel">
+        <div class="vz-tools">
+          <button class="vz-start" id="vz-start" type="button"><span class="vs-ico">▶</span><span><b>Start quick revision</b><small id="vz-start-sub">Practise your saved questions</small></span></button>
+          <label class="vz-search"><span aria-hidden="true">🔎</span><input id="vz-q" type="search" placeholder="Search your saved questions…" autocomplete="off" aria-label="Search saved questions"></label>
+        </div>
+        <div class="vz-seg" role="tablist" aria-label="Show">
+          <button type="button" data-st="todo" class="on">📌 To revise <em id="st-todo"></em></button>
+          <button type="button" data-st="done">🏆 Mastered <em id="st-done"></em></button>
+          <button type="button" data-st="all">All <em id="st-all"></em></button>
+        </div>
+        <div class="vz-topics" id="vz-topics" aria-label="Topics"></div>
+        <div class="vz-langbar" id="vz-langbar"></div>
+        <div id="vz-list" class="vz-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="vz-deck hidden" id="vz-deck" role="dialog" aria-modal="true" aria-label="Quick revision">
+    <div class="vd-head">
+      <button class="bb" id="vd-close" type="button" aria-label="Close quick revision">✕</button>
+      <div class="vd-prog"><i id="vd-bar"></i></div>
+      <span class="vd-count" id="vd-count">1 / 1</span>
+      <span class="vd-score" id="vd-score">✔ 0</span>
+    </div>
+    <div class="vd-stack" id="vd-stack"></div>
+  </div>
+  <div class="vault-toast" id="vault-toast" role="status" aria-live="polite"></div>
+
+  <section class="band alt">
+    <div class="wrap"><div class="community-slot"></div></div>
+  </section>
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div><a class="brand" href="index.html"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 10-14h-7z" fill="#19d3b7"/></svg><span>Free<b>Test</b>Series</span></a>
+      <p>Free practice tests and revision notes for Electrical Engineering aspirants.</p></div>
+      <p class="small">Your saved questions are kept in your account, so they are there on every device you sign in to.</p>
+    </div>
+    <div class="wrap"><div class="copyright-slot"></div></div>
+  </footer>
+
+  <script src="vendor/firebase/firebase-app-compat.js?v=4"></script>
+  <script src="vendor/firebase/firebase-auth-compat.js?v=4"></script>
+  <script src="vendor/firebase/firebase-firestore-compat.js?v=4"></script>
+  <script src="js/firebase-config.js?v=5"></script>
+  <script src="js/auth.js?v=5"></script>
+  <script src="js/fx.js?v=5"></script>
+  <script src="data/aliases.js?v=3"></script>
+  <script>document.write('<script src="data/index.js?t=' + Date.now().toString(36) + '"><\/script>');</script>
+  <script src="js/notes-common.js?v=1"></script>
+  <script src="js/vault.js?v=1"></script>
+  <script src="js/bookmarks.js?v=2"></script>
+  <script src="js/copyright.js?v=3"></script>
+  <script src="js/community.js?v=2"></script>
+</body>
+</html>

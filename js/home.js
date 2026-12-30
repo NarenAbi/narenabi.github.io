@@ -439,6 +439,7 @@
   }
 
   async function renderHistory() {
+    if (window.Vault) { const vn = document.getElementById("home-vault-n"); if (vn) { const n = Vault.count(); vn.textContent = n ? n + " saved" : "Open"; } }
     history.innerHTML = `<p class="muted">Loading your attempts…</p>`;
     const attempts = await Store.attempts();
     renderQuest(attempts);

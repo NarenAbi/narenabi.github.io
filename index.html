@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=55">
+  <link rel="stylesheet" href="css/style.css?v=57">
 </head>
 <body class="home">
   <header class="nav" id="nav">
@@ -23,6 +23,7 @@
       <a class="active" aria-current="page" href="index.html#tests" title="Electrical Engineering tests: subject-wise, chapter-wise and full mock tests"><span class="t-long">⚡ EEE Tests</span><span class="t-short">⚡ Tests</span></a>
       <a href="gs.html" title="General Studies: 40-day tests, full mock tests and revision notebooks"><span class="t-long">📘 General Studies</span><span class="t-short">📘 GS</span></a>
       <a href="notes.html" title="Electrical Engineering revision notebooks for every technical subject"><span class="t-long">📚 EEE Notes</span><span class="t-short">📚 Notes</span></a>
+      <a class="tab-vault" href="bookmarks.html" title="Revision Vault: every question you saved from your tests"><span class="t-long">🔖 Saved</span><span class="t-short">🔖</span></a>
     </nav>
     <nav class="nav-links">
       <a href="#features">Features</a>
@@ -349,6 +350,11 @@
           <h2>My attempts</h2>
           <p class="muted" id="history-note">Saved in this browser. Sign in to keep them safe on every device.</p>
         </div>
+        <a class="vault-chip vault-home reveal" href="bookmarks.html" title="Open your Revision Vault">
+          <span class="vc-gem" aria-hidden="true">🔖</span>
+          <span class="vc-txt"><b>My Revision Vault</b><small>Every question you saved from your tests — revise them, practise them again and mark them mastered.</small></span>
+          <span class="vc-n" id="home-vault-n">🔖</span>
+        </a>
         <div id="history" class="reveal"></div>
       </div>
     </section>
@@ -379,10 +385,11 @@
   <script src="js/auth.js?v=5"></script>
   <script src="data/aliases.js?v=3"></script>
   <script src="js/storage.js?v=5"></script>
+  <script src="js/vault.js?v=1"></script>
   <script src="js/fx.js?v=5"></script>
   <script>document.write('<script src="data/notes/index.js?t=' + Date.now().toString(36) + '"><\/script>');</script>
   <script src="js/quest.js?v=9"></script>
-  <script src="js/home.js?v=27"></script>
+  <script src="js/home.js?v=27b"></script>
   <script src="vendor/three.min.js?v=4" defer></script>
   <script src="js/hero3d.js?v=7" defer></script>
   <script src="js/copyright.js?v=3"></script>

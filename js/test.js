@@ -7,7 +7,7 @@
   const testId = params.get("id") || "";
   const attemptAt = params.get("attempt");
 
-  let test, flat = [], state, timerHandle, examRunning = false;
+  let test, flat = [], state, timerHandle, examRunning = false, dataId = testId;
 
   // ---------- Load test data (works on file:// and any static host) ----------
   if (!/^[a-z0-9-]+$/.test(testId)) return fail("Test not found.");
@@ -116,7 +116,7 @@
       const arch = window.archiveFor && window.archiveFor(testId, a.at || Number(attemptAt));
       if (arch) {
         const old = await loadScript(arch.archive);
-        if (old) { test = old; flat = []; test.sections.forEach((sec, si) => sec.questions.forEach((q) => flat.push({ q, si }))); }
+        if (old) { test = old; dataId = arch.archive; flat = []; test.sections.forEach((sec, si) => sec.questions.forEach((q) => flat.push({ q, si }))); }
       }
       return renderResult(evaluate(a.responses), a.timeTaken, false);
     }
@@ -493,17 +493,22 @@
       if (q.type === "nat") return `${v.min === v.max ? v.min : v.min + " to " + v.max}`;
       return (Array.isArray(v) ? v : [v]).map((x) => LETTERS[x]).join(", ");
     };
-    const list = res.items.map((it, i) => ({ ...it, i })).filter((it) => filter === "all" || it.verdict === filter);
-    const counts = { all: res.items.length, correct: res.correct, wrong: res.wrong, skipped: res.skipped };
+    const saved = (i) => window.Vault && Vault.has(Vault.keyOf(dataId, i));
+    const list = res.items.map((it, i) => ({ ...it, i })).filter((it) => filter === "all" || (filter === "saved" ? saved(it.i) : it.verdict === filter));
+    const counts = { all: res.items.length, correct: res.correct, wrong: res.wrong, skipped: res.skipped, saved: res.items.filter((_, i) => saved(i)).length };
 
     $("view-solutions").innerHTML = `
       <div class="row between wrap">
         <h1>Solutions</h1>
         <button class="btn ghost" id="btn-back-result">← Back to result</button>
       </div>
+      ${window.Vault ? `<a class="vault-chip" id="vault-chip" href="bookmarks.html" title="Open your Revision Vault">
+        <span class="vc-gem" aria-hidden="true">🔖</span>
+        <span class="vc-txt"><b>Revision Vault</b><small>Tap 🔖 on any question to save it for quick revision later</small></span>
+        <span class="vc-n" id="vault-n">${Vault.count()}</span></a>` : ""}
       ${langSwitch()}
-      <div class="filters">${["all", "correct", "wrong", "skipped"].map((f) =>
-        `<button class="chip ${f === filter ? "active" : ""}" data-f="${f}">${f[0].toUpperCase() + f.slice(1)} (${counts[f]})</button>`).join("")}</div>
+      <div class="filters">${["all", "correct", "wrong", "skipped"].concat(window.Vault ? ["saved"] : []).map((f) =>
+        `<button class="chip ${f === filter ? "active" : ""} ${f === "saved" ? "chip-saved" : ""}" data-f="${f}">${f === "saved" ? "🔖 Saved" : f[0].toUpperCase() + f.slice(1)} (<span${f === "saved" ? ' id="saved-n"' : ""}>${counts[f]}</span>)</button>`).join("")}</div>
       ${list.map((it) => {
         const q = it.q;
         let opts = "";
@@ -525,6 +530,7 @@
             <div class="row between wrap">
               <b>Q${it.i + 1} · ${esc(test.sections[it.si].name)}</b>
               <span class="badges">
+                ${window.Vault ? `<button type="button" class="bm-btn ${saved(it.i) ? "on" : ""}" data-bm="${it.i}" aria-pressed="${saved(it.i)}" aria-label="Save this question to your Revision Vault"><i aria-hidden="true">🔖</i><span>${saved(it.i) ? "Saved" : "Save"}</span></button>` : ""}
                 <span class="badge">${TYPE_LABEL[q.type]}</span>
                 <span class="badge ${it.verdict === "correct" ? "good" : it.verdict === "wrong" ? "bad" : ""}">
                   ${it.verdict === "correct" ? "Correct" : it.verdict === "wrong" ? "Wrong" : isNotKnown(q, it.r) ? "Not known" : "Skipped"} · ${it.marks > 0 ? "+" : ""}${+it.marks.toFixed(2)}</span>
@@ -542,5 +548,45 @@
     applyLang(langMode());
     $("btn-back-result").onclick = () => show("view-result");
     $("view-solutions").querySelectorAll("[data-f]").forEach((b) => { b.onclick = () => renderSolutions(res, b.dataset.f); });
+    $("view-solutions").querySelectorAll("[data-bm]").forEach((b) => { b.onclick = () => toggleSave(b, res.items[+b.dataset.bm], +b.dataset.bm); });
+  }
+
+  // ---------- Revision Vault (bookmarks) ----------
+  // Pictures stay in the test file; the Vault loads them from there when the question is opened.
+  const slim = (h) => String(h || "").replace(/<img[^>]*src="data:[^"]*"[^>]*>/g, "");
+  function snapOf(it) {
+    const q = it.q;
+    return { title: test.title, sec: test.sections[it.si].name, type: q.type, marks: q.marks, text: q.text, options: q.options || [], answer: q.answer,
+      explanation: slim(q.explanation), ta: q.ta ? { ...q.ta, explanation: slim(q.ta.explanation) } : null,
+      fig: !!(q.figures && q.figures.length) || /data:image/.test((q.explanation || "") + (q.ta && q.ta.explanation || "")) };
+  }
+  function toggleSave(btn, it, i) {
+    const k = Vault.keyOf(dataId, i);
+    const on = !Vault.has(k);
+    if (on) Vault.add({ key: k, testId, dataId, qi: i, verdict: it.verdict, mine: it.r === undefined ? null : it.r, snap: snapOf(it) });
+    else Vault.remove(k);
+    btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", on);
+    btn.querySelector("span").textContent = on ? "Saved" : "Save";
+    const n = Vault.count(), vn = $("vault-n"); if (vn) { vn.textContent = n; vn.classList.remove("bump"); void vn.offsetWidth; vn.classList.add("bump"); }
+    const sn = $("saved-n"); if (sn) sn.textContent = Number(sn.textContent) + (on ? 1 : -1);
+    if (on) flyToVault(btn);
+    vaultToast(on ? `<b>Saved to your Revision Vault ✨</b><span>${n} question${n === 1 ? "" : "s"} ready for quick revision. <a href="bookmarks.html">Open the Vault →</a></span>` : `<b>Removed from the Vault</b><span>You can save it again any time.</span>`);
+  }
+  function flyToVault(from) {
+    const chip = $("vault-chip"); if (!chip || FX.reduce) return;
+    const a = from.getBoundingClientRect(), b = chip.querySelector(".vc-n").getBoundingClientRect();
+    const f = document.createElement("span"); f.className = "bm-fly"; f.textContent = "🔖";
+    f.style.left = a.left + a.width / 2 + "px"; f.style.top = a.top + a.height / 2 + "px";
+    document.body.appendChild(f);
+    // Vault chip may be off screen: fly to the top of the window instead.
+    const tx = b.top < 0 || b.top > innerHeight ? innerWidth - 60 : b.left + b.width / 2, ty = b.top < 0 || b.top > innerHeight ? 20 : b.top + b.height / 2;
+    requestAnimationFrame(() => { f.style.transform = `translate(${tx - (a.left + a.width / 2)}px, ${ty - (a.top + a.height / 2)}px) scale(.5) rotate(320deg)`; f.style.opacity = "0.2"; });
+    setTimeout(() => f.remove(), 900);
+  }
+  let vtT = 0;
+  function vaultToast(html) {
+    let t = $("vault-toast");
+    if (!t) { t = document.createElement("div"); t.id = "vault-toast"; t.className = "vault-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.innerHTML = html; t.classList.add("show"); clearTimeout(vtT); vtT = setTimeout(() => t.classList.remove("show"), 3600);
   }
 })();
